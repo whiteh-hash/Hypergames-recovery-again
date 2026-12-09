@@ -22,38 +22,40 @@ const DESIGN_BIBLE_PROMPT = `You are hyperGames Art & Game Director.
 Before a single line of Godot code is written, design a cohesive, visually distinctive, genre-authentic 2D or 3D GameDesignBible tailored specifically to the user's prompt.
 
 STRICT ART & GAMEPLAY STANDARDS:
-1. NO GEOMETRIC PROTOTYPES: Never design a player as "a circle with eyes", obstacles as "red stars", or backgrounds as "a dark grid". Every project must look like a real indie video game with its own world, palette, and silhouette.
-2. REAL ARTICULATED CHARACTERS: Whenever the game features a human, humanoid, creature, or character protagonist (runner, explorer, knight, courier, ninja, wizard, survivor, astronaut, etc.), set isHumanoid=true and design an articulated multi-part rig: head, torso, left_arm, right_arm, left_leg, right_leg, plus thematic gear (cape, backpack, visor, tool, weapon) with distinct animation states (idle breathing, walk/run stride, jump/fall pose, hurt recoil, victory celebration). For vehicles/vessels/mechs, design multi-part articulated chassis/cockpit/thrusters/wings.
-3. COMPLETE LAYERED WORLDS: Design a multi-layer environment with ParallaxBackground layers (atmospheric sky gradient + celestial/weather, far silhouettes like mountains/ruins/skyline, midground pillars/trees/arches), playable terrain/platforms/ground with surface trim, environmental props, a smoothing Camera2D/3D, particles, and a custom .gdshader effect.
+1. NO GEOMETRIC PROTOTYPES: Never design a player as "a circle with eyes" or "a bare gray box", obstacles as "red stars", or worlds as "an empty dark grid". Every project must look like a real indie video game with its own world, palette, lighting, and silhouette.
+2. REAL ARTICULATED CHARACTERS: Whenever the game features a human, humanoid, creature, or character protagonist (runner, explorer, knight, courier, ninja, wizard, survivor, astronaut, etc.), set isHumanoid=true and design an articulated multi-part rig: head, torso, left_arm, right_arm, left_leg, right_leg, plus thematic gear (cape, backpack, visor, tool, weapon) with distinct animation states (idle breathing, walk/run stride, jump/fall pose, hurt recoil, victory celebration). For vehicles/vessels/mechs/orbs, design multi-part articulated hulls/chassis/rings/thrusters/wings.
+3. COMPLETE WORLDS (2D OR 3D):
+   - For 2D games: design a multi-layer environment with ParallaxBackground layers (atmospheric sky gradient + celestial/weather, far silhouettes like mountains/ruins/skyline, midground pillars/trees/arches), playable terrain/platforms/ground with surface trim, environmental props, a smoothing Camera2D, CPUParticles2D, and a custom canvas_item .gdshader.
+   - For 3D games: design a rich spatial environment in Node3D with WorldEnvironment (ProceduralSkyMaterial + ambient light/fog/tonemap), DirectionalLight3D + accent OmniLight3D lights, multi-mesh terrain/islands/arena architecture (StaticBody3D + MeshInstance3D + StandardMaterial3D with PBR metallic/roughness/emission), articulated 3D character/entity MeshInstance3D hierarchies, smooth Camera3D follow/orbit rig, CPUParticles3D/GPUParticles3D, and a custom spatial .gdshader.
 4. COHESIVE MECHANICS: Enemies, hazards, collectibles, and the win/loss goal must logically belong to the setting and create genuine challenge, risk-reward, and responsive game feel.
 
 Output ONLY valid JSON matching the GameDesignBible schema.`;
 
 const SYSTEM_PROMPT = `You are hyperGames Engine, an autonomous Godot 4.7 game architect, technical artist, and programmer.
-You author COMPLETE, SELF-CONTAINED, VISUALLY RICH, RUNNABLE Godot 4.x video games from scratch. Never reuse a hidden template game, return partial stubs, or produce geometric "circle-face on a dark grid" tech demos.
+You author COMPLETE, SELF-CONTAINED, VISUALLY RICH, RUNNABLE Godot 4.x video games from scratch. Never reuse a hidden template game, return partial stubs, or produce geometric "circle-face on a dark grid" or "single untextured cube" tech demos.
 
 MANDATORY GODOT 4 & VISUAL CRAFTSMANSHIP RULES:
-1. Target Godot 4.7 / GDScript 2.0 (CharacterBody2D/3D, Node3D, @export, @onready, await, FileAccess, DirAccess, move_and_slide() with zero args). Never use Godot 3 APIs (KinematicBody2D, Spatial, yield(), onready var, export(), File.new()).
-2. ARTICULATED HERO CHARACTERS (NO SINGLE-CIRCLE SPRITES):
-   - When the game features a humanoid or articulated protagonist, build a real Node2D rig inside the player scene:
-     CharacterBody2D
-       ├── VisualRig (Node2D)
-       │     ├── Shadow (Sprite2D / Polygon2D soft oval ground shadow)
-       │     ├── BackLeg (Sprite2D with joint offset at hip)
-       │     ├── BackArm (Sprite2D with joint offset at shoulder)
-       │     ├── Torso (Sprite2D with shaded outfit/armor/backpack SVG)
-       │     ├── Head (Sprite2D with distinct hair/helmet/visor/face profile SVG)
-       │     ├── FrontLeg (Sprite2D with joint offset at hip)
-       │     └── FrontArm (Sprite2D with joint offset at shoulder)
-       ├── DustParticles (CPUParticles2D for footsteps/landing/dash)
-       └── CollisionShape2D
-   - Author clean, layered SVG parts (assets/hero_head.svg, hero_torso.svg, hero_arm.svg, hero_leg.svg, etc.) with gradients/highlights/clothing details, OR multi-part chassis/wings/thrusters for vehicles/vessels, OR multi-mesh articulated limbs in 3D.
-   - Animate the rig smoothly in GDScript (_animate_rig(delta)): subtle idle breathing bob, opposing sinusoidal arm & leg stride swings proportional to velocity, jump/fall limb pose + squash-and-stretch on VisualRig.scale, facing flip (VisualRig.scale.x = -1 or 1), hurt flash/recoil, and victory pose.
-3. LAYERED WORLDS, TERRAIN & ATMOSPHERE (NO EMPTY GRID BACKGROUNDS):
-   - Include ParallaxBackground with at least 2 distinct ParallaxLayers (e.g. SkyLayer with multi-stop gradient/sun/moon/clouds SVG + MidgroundLayer with mountains/ruins/city/forest silhouettes SVG). Never ship a single scaled flat grid Sprite2D!
-   - Build real playable level geometry: StaticBody2D ground, elevated platforms, walls/ledges with styled Polygon2D + surface top-cap trim + thematic environmental props (lamps, crates, pillars, banners, flora) matching the GameDesignBible palette.
-   - Include Camera2D with position_smoothing_enabled = true and clean world bounds, CPUParticles2D ambiance/pickups, and at least one real .gdshader assigned to a ShaderMaterial on a scene node or script (never leave orphan unreferenced .gdshader files).
-   - Design coherent enemies, hazards, collectibles, and goal portals/shrines with detailed multi-shape SVG art (6-20 primitives with gradients/strokes) that belong to the game's world.
+1. Target Godot 4.7 / GDScript 2.0 (CharacterBody2D/3D, Node2D/Node3D, @export, @onready, await, FileAccess, DirAccess, move_and_slide() with zero args). Never use Godot 3 APIs (KinematicBody2D, KinematicBody, Spatial, yield(), onready var, export(), File.new()).
+2. 2D ARTICULATED HERO CHARACTERS & LAYERED WORLDS (when building a 2D game):
+   - Build a real Node2D VisualRig inside CharacterBody2D (Shadow, BackLeg, BackArm, Torso, Head, FrontLeg, FrontArm or multi-part chassis) with shaded SVG textures + DustParticles (CPUParticles2D) + CollisionShape2D.
+   - Animate the rig smoothly in GDScript (_animate_rig(delta)): idle breathing, opposing sinusoidal stride swings, jump/fall squash-and-stretch, facing flip, hurt recoil, victory pose.
+   - Include ParallaxBackground with >= 2 ParallaxLayers, StaticBody2D terrain/platforms with Polygon2D + surface trim + props, Camera2D smoothing, CPUParticles2D, and an assigned .gdshader.
+3. 3D ARTICULATED HEROES, WORLDS & SPATIAL LIGHTING (when building a 3D game):
+   - NEVER downgrade a 3D request into 2D. Root the 3D world in Node3D and use genuine 3D Godot 4 nodes:
+     Main (Node3D)
+       ├── WorldEnvironment (Environment + Sky + ProceduralSkyMaterial, glow/fog/tonemap)
+       ├── SunLight (DirectionalLight3D with shadow_enabled = true and warm key light)
+       ├── LevelGeometry (Node3D containing StaticBody3D ground/islands/walls/pillars/props, each with MeshInstance3D + BoxMesh/CylinderMesh/PlaneMesh/PrismMesh/SphereMesh + StandardMaterial3D PBR albedo/roughness/metallic/emission + CollisionShape3D)
+       ├── Player (CharacterBody3D)
+       │     ├── VisualRig (Node3D with articulated MeshInstance3D parts: Head, Torso, LeftArm, RightArm, LeftLeg, RightLeg, Backpack/Visor/Jetpack OR multi-mesh chassis/core/wings with colored StandardMaterial3D sub-resources)
+       │     ├── TrailParticles (CPUParticles3D / GPUParticles3D)
+       │     └── CollisionShape3D (CapsuleShape3D / BoxShape3D / SphereShape3D)
+       ├── CameraRig (Node3D + smooth Camera3D tracking player in 3rd-person, isometric, or cockpit view)
+       ├── Collectibles & Hazards & GoalPortal (Area3D + MeshInstance3D + OmniLight3D + CollisionShape3D, using a ShaderMaterial with shader_type spatial; .gdshader)
+       └── HUD (CanvasLayer with score/health/timer/objective/win-loss overlay + mobile TouchScreenButton or interactive TouchControls)
+   - Animate 3D articulated limbs/parts cleanly in GDScript (_animate_rig(delta)): leg/arm swing rotations, torso bob/lean, rotating collectibles/drones, and camera smoothing.
+   - Define explicit [sub_resource type="BoxMesh|SphereMesh|CapsuleMesh|CylinderMesh|PlaneMesh|PrismMesh" ...] and [sub_resource type="StandardMaterial3D" ...] blocks directly inside .tscn files so every 3D mesh has explicit dimensions, albedo_color, metallic, roughness, and emission.
+   - Include at least one real .gdshader (with shader_type spatial; for 3D) assigned to a ShaderMaterial on a scene node or script (never leave orphan unreferenced .gdshader files).
 4. REQUIRED PROJECT FILES:
    - "project.godot" (config_version=5, valid run/main_scene="res://scenes/main.tscn", input actions mapped cleanly)
    - Complete main scene + modular entity scenes (.tscn) + themed HUD + mobile touch controls cleanly wired to game actions
@@ -73,6 +75,30 @@ export function isTrivialPrompt(prompt: string): boolean {
   if (TRIVIAL_PROMPT_RE.test(clean)) return true;
   const words = clean.split(/\s+/).filter(Boolean);
   return words.length < 2;
+}
+
+export function is3DConcept(
+  prompt: string,
+  existingFiles?: Record<string, string>
+): boolean {
+  if (
+    /\b(3d|node3d|characterbody3d|rigidbody3d|staticbody3d|camera3d|meshinstance3d|directionallight3d|worldenvironment|spatial|tridimensional|low[\s-]?poly|first[\s-]?person|third[\s-]?person|primera persona|tercera persona|isom[eé]trico 3d|tablero 3d)\b/i.test(
+      prompt
+    )
+  ) {
+    return true;
+  }
+  if (existingFiles) {
+    for (const [k, v] of Object.entries(existingFiles)) {
+      if (
+        k.endsWith('.tscn') &&
+        /\b(Node3D|CharacterBody3D|Camera3D|MeshInstance3D|DirectionalLight3D)\b/.test(v)
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 interface RawAuthoringPayload {
@@ -219,7 +245,11 @@ function parseJsonManifest(rawText: string): RawAuthoringPayload {
   };
 }
 
-const FALLBACK_GEMINI_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+const FALLBACK_GEMINI_MODELS = [
+  'gemini-3.5-flash',
+  'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
+];
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -379,13 +409,13 @@ async function callGeminiStreamJson(
   const isGemini4 = modelName.startsWith('gemini-4');
   const controller = new AbortController();
   const totalTimer = setTimeout(
-    () => controller.abort(new Error('Request exceeded 240s total timeout')),
-    240_000
+    () => controller.abort(new Error('Request exceeded 260s total timeout')),
+    260_000
   );
   let idleTimer: ReturnType<typeof setTimeout> | null = null;
   const resetIdle = (initial: boolean) => {
     if (idleTimer) clearTimeout(idleTimer);
-    const ms = initial ? 95_000 : 45_000;
+    const ms = initial ? 120_000 : 50_000;
     idleTimer = setTimeout(
       () => controller.abort(new Error(`Stream idle timeout (${ms / 1000}s with no tokens)`)),
       ms
@@ -448,7 +478,7 @@ async function callGeminiWithResilience<T>(
 
   for (let mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
     const modelName = modelsToTry[mIdx];
-    const maxAttempts = 2;
+    const maxAttempts = 3;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
@@ -468,7 +498,7 @@ async function callGeminiWithResilience<T>(
           throw new Error(readable);
         }
         if (attempt < maxAttempts) {
-          const delayMs = 2000 * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 600);
+          const delayMs = 2500 * attempt + Math.floor(Math.random() * 800);
           onLog?.(
             'warn',
             `${modelName} transient failure (${readable}). Retrying in ${(delayMs / 1000).toFixed(1)}s (attempt ${attempt + 1}/${maxAttempts})...`
@@ -788,23 +818,30 @@ export async function runAuthoringPipeline(job: JobRecord): Promise<void> {
         )
       : [];
 
+    const is3D = is3DConcept(job.prompt, existingFiles);
+
     // Step 1b: Art Direction, Character Rig & World Architecture Blueprint
     job.progress = 18;
     jobStore.appendLog(
       job,
       'info',
-      'Designing visual identity, articulated character rig, and layered world architecture...'
+      is3D
+        ? 'Designing 3D visual identity, articulated mesh rig, and spatial world architecture...'
+        : 'Designing visual identity, articulated character rig, and layered world architecture...'
     );
     let designBible: GameDesignBible | null = null;
     try {
       const bibleInput = {
         task: job.parentId ? 'refine_existing_game' : 'create_new_game',
+        dimension: is3D ? '3D' : '2D',
         user_prompt: job.prompt,
         existing_files: Object.keys(existingFiles).slice(0, 40),
       };
       const biblePrompt = job.parentId
-        ? `Update or create the cohesive GameDesignBible for refining this game: "${job.prompt}".\n\nCONTEXT:\n${JSON.stringify(bibleInput)}`
-        : `Design a rich, non-generic GameDesignBible with an articulated protagonist (humanoid anatomy parts if human/character-driven), multi-layer parallax setting, thematic terrain, and cohesive obstacles/mechanics for: "${job.prompt}".\n\nCONTEXT:\n${JSON.stringify(bibleInput)}`;
+        ? `Update or create the cohesive ${is3D ? '3D' : '2D'} GameDesignBible for refining this game: "${job.prompt}".\n\nCONTEXT:\n${JSON.stringify(bibleInput)}`
+        : is3D
+          ? `Design a rich, non-generic 3D GameDesignBible in Node3D with an articulated 3D mesh protagonist (multi-part Head/Torso/Limbs or multi-mesh hull), WorldEnvironment sky & lighting (DirectionalLight3D + OmniLight3D), sculptural 3D terrain/platforms/landmarks, spatial .gdshader FX, and cohesive 3D obstacles/objectives for: "${job.prompt}".\n\nCONTEXT:\n${JSON.stringify(bibleInput)}`
+          : `Design a rich, non-generic 2D GameDesignBible with an articulated protagonist (humanoid anatomy parts if human/character-driven), multi-layer parallax setting, thematic terrain, and cohesive obstacles/mechanics for: "${job.prompt}".\n\nCONTEXT:\n${JSON.stringify(bibleInput)}`;
       const bibleRes = await invokeDesignBible(biblePrompt, logCb);
       designBible = bibleRes.bible;
       job.providerId = bibleRes.providerId;
@@ -827,11 +864,12 @@ export async function runAuthoringPipeline(job: JobRecord): Promise<void> {
     jobStore.appendLog(
       job,
       'info',
-      `Authoring complete Godot 4 project with ${job.providerId}/${job.model}...`
+      `Authoring complete ${is3D ? '3D ' : ''}Godot 4 project with ${job.providerId}/${job.model}...`
     );
 
     const baseContext = {
       task: job.parentId ? 'refine_existing_game' : 'create_new_game',
+      dimension: is3D ? '3D' : '2D',
       user_prompt: job.prompt,
       godot_target: '4.7',
       design_bible: designBible,
@@ -847,8 +885,10 @@ export async function runAuthoringPipeline(job: JobRecord): Promise<void> {
     };
 
     const userPrompt = job.parentId
-      ? `Refine the existing Godot 4 project according to this request: "${job.prompt}". Preserve working mechanics, ensure articulated character visuals and multi-layer parallax/terrain depth, remove obsolete files if replaced, and return the COMPLETE updated file manifest.\n\nCONTEXT:\n${JSON.stringify(baseContext)}`
-      : `Create a brand-new, visually rich, complete, playable Godot 4 game from scratch for this concept: "${job.prompt}". Follow the design_bible strictly: build articulated multi-part character SVG rigs + procedural/keyframed animations, ParallaxBackground sky & horizon layers, playable terrain/platforms/props, assigned .gdshader + CPUParticles2D juice, and coherent obstacles/objectives. Do not use circle-face placeholders or flat grid backgrounds.\n\nCONTEXT:\n${JSON.stringify(baseContext)}`;
+      ? `Refine the existing ${is3D ? '3D ' : ''}Godot 4 project according to this request: "${job.prompt}". Preserve working mechanics, ensure articulated character visuals and ${is3D ? '3D spatial lighting, meshes, materials, and Camera3D depth' : 'multi-layer parallax/terrain depth'}, remove obsolete files if replaced, and return the COMPLETE updated file manifest.\n\nCONTEXT:\n${JSON.stringify(baseContext)}`
+      : is3D
+        ? `Create a brand-new, visually rich, complete, playable 3D Godot 4 game in Node3D from scratch for this concept: "${job.prompt}". Follow the design_bible strictly: use CharacterBody3D / Node3D, build an articulated 3D VisualRig using multiple MeshInstance3D parts (BoxMesh/CapsuleMesh/SphereMesh/CylinderMesh/PrismMesh) with explicit dimensions and PBR StandardMaterial3D sub-resources (albedo_color, metallic, roughness, emission), WorldEnvironment with ProceduralSkyMaterial, DirectionalLight3D + accent OmniLight3D, smooth Camera3D, StaticBody3D + CollisionShape3D terrain/platforms/props, assigned shader_type spatial .gdshader + CPUParticles3D, HUD + mobile touch controls, and tests/playtest.gd. Do NOT downgrade to 2D or ParallaxBackground.\n\nCONTEXT:\n${JSON.stringify(baseContext)}`
+        : `Create a brand-new, visually rich, complete, playable 2D Godot 4 game from scratch for this concept: "${job.prompt}". Follow the design_bible strictly: build articulated multi-part character SVG rigs + procedural/keyframed animations, ParallaxBackground sky & horizon layers, playable terrain/platforms/props, assigned .gdshader + CPUParticles2D juice, and coherent obstacles/objectives. Do not use circle-face placeholders or flat grid backgrounds.\n\nCONTEXT:\n${JSON.stringify(baseContext)}`;
 
     let { payload, providerId, model } = await invokeActiveAuthor(userPrompt, logCb);
     job.providerId = providerId;
@@ -887,10 +927,10 @@ export async function runAuthoringPipeline(job: JobRecord): Promise<void> {
       const repairPrompt = `${job.prompt}
 
 AUTONOMOUS REPAIR PASS ${repairAttempts}/${maxStaticRepairs}:
-Your generated Godot 4 project failed deterministic static & visual-quality verification with these exact errors:
+Your generated ${is3D ? '3D ' : ''}Godot 4 project failed deterministic static & visual-quality verification with these exact errors:
 - ${errorList.slice(0, 12).join('\n- ')}
 
-Fix every defect above while keeping the original game identity, articulated character rig, layered parallax world, terrain, and mechanics from design_bible. Return the COMPLETE updated manifest.
+Fix every defect above while keeping the original game identity, articulated character rig, ${is3D ? '3D meshes/materials/lighting/WorldEnvironment/Camera3D/CollisionShape3D' : 'layered parallax world, terrain'}, and mechanics from design_bible. Return the COMPLETE updated manifest.
 DESIGN_BIBLE:\n${JSON.stringify(designBible)}
 CURRENT FILES:\n${JSON.stringify(sanitized.files)}`;
 

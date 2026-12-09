@@ -77,6 +77,12 @@ export function saveExternalProvider(cfg: ExternalProviderConfig): void {
   writeRestrictedJson(PROVIDER_FILE, cfg);
 }
 
+export function clearExternalProvider(): void {
+  if (fs.existsSync(PROVIDER_FILE)) {
+    fs.unlinkSync(PROVIDER_FILE);
+  }
+}
+
 export interface StoredGitHubConfig {
   token?: string;
   username?: string;

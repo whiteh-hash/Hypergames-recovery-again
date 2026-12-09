@@ -1,0 +1,795 @@
+{
+  "jobId": "hg_mxg6f9rr_bf21bf",
+  "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) sobre un explorador articulado en islas flotantes de basalto sobre un mar de nubes, con cristales energéticos giratorios para recolectar, drones guardianes que patrullan, portal de victoria con shader spatial emisivo, WorldEnvironment con ProceduralSkyMaterial, DirectionalLight3D, HUD de puntuación/salud y controles táctiles.",
+  "parentId": null,
+  "status": "done",
+  "step": "done",
+  "progress": 100,
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "brief": {
+    "generator": "hypergames-author-engine",
+    "providerId": "gemini",
+    "model": "gemini-3.6-flash",
+    "title": "Aether Explorer: Basalt Islands 3D",
+    "summary": "3D third-person articulated sci-fi platformer set on floating basalt islands above a sea of clouds. Features articulated character mesh rig with procedural stride animation, jetpack thrusters, rotating energy crystals, patrolling sentinel drones, emissive spatial portal shader, high-altitude ProceduralSkyMaterial atmosphere, and full touch HUD.",
+    "genre": "3D Platformer / Sci-Fi Adventure",
+    "features": [
+      "3D Articulated CharacterBody3D explorer with limb animation and double-jump thruster particles",
+      "Floating basalt island geometry with physics collision and spatial lighting",
+      "WorldEnvironment featuring ProceduralSkyMaterial, sunset atmosphere, volumetric cloud fog, and key DirectionalLight3D shadows",
+      "Animated spatial .gdshader for emissive portal warping with vertex displacement",
+      "5 floating energy crystals to collect, charging the ancient portal",
+      "Patrolling sentinel drones with red searchlights and damage triggers",
+      "Comprehensive HUD with health bar, crystal counter, touch controls, and restart support",
+      "Deterministic automated playtest suite verifying node hierarchy, damage mechanics, and game flow"
+    ],
+    "controls": {
+      "Move Forward": "W / Up Arrow / On-Screen Up Button",
+      "Move Backward": "S / Down Arrow / On-Screen Down Button",
+      "Move Left": "A / Left Arrow / On-Screen Left Button",
+      "Move Right": "D / Right Arrow / On-Screen Right Button",
+      "Double Jump / Jetpack": "Spacebar / On-Screen Jump Button"
+    },
+    "files": [
+      "README.md",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes/crystal.tscn",
+      "scenes/drone.tscn",
+      "scenes/hud.tscn",
+      "scenes/main.tscn",
+      "scenes/player.tscn",
+      "scenes/portal.tscn",
+      "scripts/crystal.gd",
+      "scripts/drone.gd",
+      "scripts/hud.gd",
+      "scripts/main.gd",
+      "scripts/player.gd",
+      "scripts/portal.gd",
+      "shaders/portal.gdshader",
+      "tests/playtest.gd"
+    ],
+    "fileCount": 17,
+    "repairAttempts": 1,
+    "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) sobre un explorador articulado en islas flotantes de basalto sobre un mar de nubes, con cristales energéticos giratorios para recolectar, drones guardianes que patrullan, portal de victoria con shader spatial emisivo, WorldEnvironment con ProceduralSkyMaterial, DirectionalLight3D, HUD de puntuación/salud y controles táctiles.",
+    "designBible": {
+      "visualStyle": "Stylized 3D low-poly sci-fi adventure with crisp hexagonal dark basalt columns, vibrant glowing energy highlights, clean geometric silhouettes, and dramatic high-altitude atmosphere.",
+      "palette": [
+        "#1B1E2B",
+        "#00F0FF",
+        "#FF3366",
+        "#FFC700",
+        "#6B46C1",
+        "#8899A6"
+      ],
+      "atmosphere": "Ethereal high-altitude sky sanctuary suspended above a dense sea of volumetric clouds, bathed in golden twilight light with dynamic particle embers blowing in the wind.",
+      "lightingAndShader": "WorldEnvironment using ProceduralSkyMaterial with warm sunset hues, a key DirectionalLight3D casting sharp shadow maps, localized cyan/magenta OmniLight3D nodes on collectibles, and custom spatial .gdshader files for glowing crystal rim lighting and an animated vertex-displaced emissive portal.",
+      "protagonist": {
+        "archetype": "Aether Explorer Vane",
+        "isHumanoid": true,
+        "silhouetteDescription": "Agile sci-fi explorer featuring a rounded helmet with glowing cyan visor, reinforced torso harness, twin thruster backpack pods, articulated joint limbs, and magnetic boots.",
+        "rigParts": [
+          "head_visor",
+          "torso_harness",
+          "left_shoulder_arm",
+          "right_shoulder_arm",
+          "left_thigh_boot",
+          "right_thigh_boot",
+          "backpack_thrusters",
+          "grapple_scout_tool"
+        ],
+        "animationStates": [
+          "idle_breathing_hover",
+          "run_forward_stride",
+          "air_jump_jet_boost",
+          "damage_stun_recoil",
+          "portal_transcendence_celebration"
+        ]
+      },
+      "world": {
+        "setting": "Floating basalt archipelago suspended over an infinite cloud sea in the upper troposphere of a shattered relic world.",
+        "parallaxLayers": [
+          "ProceduralSkyMaterial twilight sky gradient with distant floating megastructures",
+          "Cloud sea fog plane with volumetric depth shader",
+          "Far basalt spires floating in low gravity",
+          "Foreground basalt island clusters with glowing energy veins"
+        ],
+        "playableTerrain": [
+          "Central Basalt Sanctuary Island made of hexagonal column meshes",
+          "Stepping Stone Hex Pillars with dynamic vertical hovering movement",
+          "Ancient Aether Gate Platform with carved runic basalt slabs",
+          "Collapsing Basalt Bridge segments that crumble under foot"
+        ],
+        "environmentalProps": [
+          "Spinning Sky-Relic Monoliths",
+          "Floating Basalt Hex-Columns with cyan emissive conduits",
+          "Volumetric Cloud-Sea Emitter Planes",
+          "Aether Beacons with glowing omni point lights"
+        ],
+        "cameraBehavior": "Smooth SpringArm3D third-person follow camera with collision prevention, dynamic roll tilt during turns, lock-on target offset, and dramatic zoom-in during portal activation."
+      },
+      "cohesion": {
+        "obstaclesAndEnemies": [
+          "Sentinel Guardian Drones featuring red searchlight cones and linear patrol routes",
+          "Unstable Basalt Hexes that crumble 1.5 seconds after stepping on them",
+          "Void Abyssal Winds pushing players off narrow basalt paths"
+        ],
+        "collectiblesAndObjectives": [
+          "Aetheric Energy Crystals (spinning octahedrons with cyan light trails; collect 5 to charge the portal)",
+          "Core Relic Shards (optional high-score items)",
+          "Ancient Portal Altar (the extraction exit requiring full crystal charge)"
+        ],
+        "thematicRationale": "The explorer seeks ancient energy sources left by a skyfaring civilization; automated guardian drones defend the ruins, and the energy crystals power the extraction portal back to the surface."
+      },
+      "gameplay": {
+        "coreLoop": "Navigate floating basalt platforms in 3D, double-jump across gaps with thrusters, dodge sentinel drone searchlights, gather 5 floating crystals to charge the portal, and reach the activated emissive gate.",
+        "winCondition": "Collect all 5 Aetheric Energy Crystals and enter the glowing victory portal trigger.",
+        "lossCondition": "Health bar depleted by drone lasers or falling down into the cloud sea void.",
+        "feelAndJuice": "Responsive CharacterBody3D controls with double-jump thruster particle bursts, camera shake on drone hits, metallic footprint step audio/effects, dynamic omni-light pulses on crystal collection, and emissive spatial portal warp shaders."
+      }
+    }
+  },
+  "staticAudit": {
+    "status": "passed",
+    "checkedAt": 1796824302304,
+    "fileCount": 17,
+    "sceneCount": 6,
+    "scriptCount": 7,
+    "shaderCount": 1,
+    "svgCount": 0,
+    "findings": [],
+    "scenes": [
+      {
+        "path": "scenes/player.tscn",
+        "nodeCount": 13,
+        "externalResources": [
+          "res://scripts/player.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Player",
+            "type": "CharacterBody3D",
+            "parent": "<root>",
+            "script": "res://scripts/player.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "VisualRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Torso",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Head",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Visor",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "LeftArm",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "RightArm",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "LeftLeg",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "RightLeg",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "ThrusterParticles",
+            "type": "CPUParticles3D",
+            "parent": "."
+          },
+          {
+            "name": "CameraRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Camera3D",
+            "type": "Camera3D",
+            "parent": "CameraRig"
+          }
+        ]
+      },
+      {
+        "path": "scenes/crystal.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/crystal.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Crystal",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/crystal.gd"
+          },
+          {
+            "name": "CrystalMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "OmniLight3D",
+            "type": "OmniLight3D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/drone.tscn",
+        "nodeCount": 6,
+        "externalResources": [
+          "res://scripts/drone.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Drone",
+            "type": "Node3D",
+            "parent": "<root>",
+            "script": "res://scripts/drone.gd"
+          },
+          {
+            "name": "DroneBody",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "VisorEye",
+            "type": "MeshInstance3D",
+            "parent": "DroneBody"
+          },
+          {
+            "name": "SearchLight",
+            "type": "OmniLight3D",
+            "parent": "DroneBody"
+          },
+          {
+            "name": "HitArea",
+            "type": "Area3D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "HitArea"
+          }
+        ]
+      },
+      {
+        "path": "scenes/portal.tscn",
+        "nodeCount": 5,
+        "externalResources": [
+          "res://scripts/portal.gd",
+          "res://shaders/portal.gdshader"
+        ],
+        "nodes": [
+          {
+            "name": "Portal",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/portal.gd"
+          },
+          {
+            "name": "FrameMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "PortalMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "OmniLight3D",
+            "type": "OmniLight3D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/hud.tscn",
+        "nodeCount": 21,
+        "externalResources": [
+          "res://scripts/hud.gd"
+        ],
+        "nodes": [
+          {
+            "name": "HUD",
+            "type": "CanvasLayer",
+            "parent": "<root>",
+            "script": "res://scripts/hud.gd"
+          },
+          {
+            "name": "MarginContainer",
+            "type": "MarginContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBoxContainer",
+            "type": "VBoxContainer",
+            "parent": "MarginContainer"
+          },
+          {
+            "name": "TopBar",
+            "type": "HBoxContainer",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "HealthBar",
+            "type": "ProgressBar",
+            "parent": "MarginContainer/VBoxContainer/TopBar"
+          },
+          {
+            "name": "VSeparator",
+            "type": "VSeparator",
+            "parent": "MarginContainer/VBoxContainer/TopBar"
+          },
+          {
+            "name": "CrystalsLabel",
+            "type": "Label",
+            "parent": "MarginContainer/VBoxContainer/TopBar"
+          },
+          {
+            "name": "VictoryPanel",
+            "type": "PanelContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "VictoryPanel"
+          },
+          {
+            "name": "Label",
+            "type": "Label",
+            "parent": "VictoryPanel/VBox"
+          },
+          {
+            "name": "RestartBtn",
+            "type": "Button",
+            "parent": "VictoryPanel/VBox"
+          },
+          {
+            "name": "GameOverPanel",
+            "type": "PanelContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "GameOverPanel"
+          },
+          {
+            "name": "Label",
+            "type": "Label",
+            "parent": "GameOverPanel/VBox"
+          },
+          {
+            "name": "RestartBtn",
+            "type": "Button",
+            "parent": "GameOverPanel/VBox"
+          },
+          {
+            "name": "TouchControls",
+            "type": "Control",
+            "parent": "."
+          },
+          {
+            "name": "BtnUp",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnDown",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnLeft",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnRight",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnJump",
+            "type": "Button",
+            "parent": "TouchControls"
+          }
+        ]
+      },
+      {
+        "path": "scenes/main.tscn",
+        "nodeCount": 32,
+        "externalResources": [
+          "res://scripts/main.gd",
+          "res://scenes/player.tscn",
+          "res://scenes/crystal.tscn",
+          "res://scenes/drone.tscn",
+          "res://scenes/portal.tscn",
+          "res://scenes/hud.tscn"
+        ],
+        "nodes": [
+          {
+            "name": "Main",
+            "type": "Node3D",
+            "parent": "<root>",
+            "script": "res://scripts/main.gd"
+          },
+          {
+            "name": "WorldEnvironment",
+            "type": "WorldEnvironment",
+            "parent": "."
+          },
+          {
+            "name": "SunLight",
+            "type": "DirectionalLight3D",
+            "parent": "."
+          },
+          {
+            "name": "LevelGeometry",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "MainIsland",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/MainIsland"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/MainIsland"
+          },
+          {
+            "name": "HexPillar1",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/HexPillar1"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/HexPillar1"
+          },
+          {
+            "name": "HexPillar2",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/HexPillar2"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/HexPillar2"
+          },
+          {
+            "name": "HexPillar3",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/HexPillar3"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/HexPillar3"
+          },
+          {
+            "name": "HexPillar4",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/HexPillar4"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/HexPillar4"
+          },
+          {
+            "name": "GoalIsland",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/GoalIsland"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/GoalIsland"
+          },
+          {
+            "name": "Player",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Crystal1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Crystal2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Crystal3",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Crystal4",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Crystal5",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Drone1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Drone2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Portal",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "HUD",
+            "type": "Instance",
+            "parent": "."
+          }
+        ]
+      }
+    ],
+    "qualityMetrics": {
+      "dimension": "3D",
+      "hasArticulatedCharacter": true,
+      "hasParallaxWorld": true,
+      "hasAtmosphereOrShader": true,
+      "avgSvgPrimitives": 0
+    }
+  },
+  "godotVerification": {
+    "status": "skipped",
+    "stage": "probe",
+    "godotPath": null,
+    "godotVersion": null,
+    "detail": "Godot headless binary not installed in this container runtime. Static GDScript 2.0 / TSCN / Shader audit ran instead; engine verification is honestly marked skipped.",
+    "errors": [],
+    "warnings": [],
+    "playtestStatus": "skipped"
+  },
+  "artifact": {
+    "filename": "hipergames_hg_mxg6f9rr_bf21bf.zip",
+    "sizeBytes": 15191,
+    "sha256": "4cd30f1506f9cb53bd1344ef31c81be22c538d0e9442aa2884df8fa572f0c836",
+    "createdAt": 1796824302373
+  },
+  "github": null,
+  "logs": [
+    {
+      "timestamp": "13:47:35",
+      "level": "info",
+      "stage": "planning",
+      "message": "Probing runtime environment and Godot ClassDB..."
+    },
+    {
+      "timestamp": "13:47:35",
+      "level": "info",
+      "stage": "planning",
+      "message": "No local Godot binary installed; targeting Godot 4.7 API + deterministic static AST audit."
+    },
+    {
+      "timestamp": "13:47:35",
+      "level": "info",
+      "stage": "planning",
+      "message": "Designing 3D visual identity, articulated mesh rig, and spatial world architecture..."
+    },
+    {
+      "timestamp": "13:47:46",
+      "level": "info",
+      "stage": "planning",
+      "message": "Streaming GameDesignBible from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "13:47:46",
+      "level": "info",
+      "stage": "planning",
+      "message": "Art Bible ready (Stylized 3D low-poly sci-fi adventure with crisp hexagonal dark basalt columns, vibrant glowing energy highlights, clean geometric silhouettes, and dramatic high-altitude atmosphere.): hero=Aether Explorer Vane [head_visor, torso_harness, left_shoulder_arm, right_shoulder_arm, left_thigh_boot, right_thigh_boot, backpack_thrusters, grapple_scout_tool], world=\"Floating basalt archipelago suspended over an infinite cloud sea in the upper troposphere of a shattered relic world.\"."
+    },
+    {
+      "timestamp": "13:47:46",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Authoring complete 3D Godot 4 project with gemini/gemini-3.6-flash..."
+    },
+    {
+      "timestamp": "13:49:47",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "13:49:57",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "13:50:08",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "13:50:19",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract & quality audit found 5 defect(s). Running autonomous repair pass 1/2..."
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [README.md] (required-file) Missing required project file: README.md"
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [tests/playtest.gd] (required-file) Missing required project file: tests/playtest.gd"
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [project.godot] (main-scene-exists) Declared main scene res://scenes/main.tscn is missing from the manifest."
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [export_presets.cfg] (android-arm64) export_presets.cfg must enable arch/arm64-v8a=true."
+    },
+    {
+      "timestamp": "13:50:25",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/] (world-environment-3d) 3D game scenes must include a WorldEnvironment with Environment/ProceduralSkyMaterial for sky, ambient lighting, and depth."
+    },
+    {
+      "timestamp": "13:50:52",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "13:51:00",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "13:51:09",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "13:51:18",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "13:51:26",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "13:51:36",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.0 KB received..."
+    },
+    {
+      "timestamp": "13:51:42",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Static Godot 4 audit passed: 6 scene(s), 7 script(s), 1 shader(s), 0 SVG asset(s) | rig=ok, parallax=ok, fx=ok, svgAvg=0."
+    },
+    {
+      "timestamp": "13:51:42",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Godot headless binary not installed in this container runtime. Static GDScript 2.0 / TSCN / Shader audit ran instead; engine verification is honestly marked skipped."
+    },
+    {
+      "timestamp": "13:51:42",
+      "level": "success",
+      "stage": "packaging",
+      "message": "Packaged hipergames_hg_mxg6f9rr_bf21bf.zip (15 KB, sha256 4cd30f1506f9...)."
+    }
+  ],
+  "error": null,
+  "createdAt": 1796823676215,
+  "updatedAt": 1796824302374
+}

@@ -1,0 +1,760 @@
+{
+  "jobId": "hg_mxg6tdmm_78369e",
+  "prompt": "Juego 3D de carreras y esquiva estilo synthwave en Godot 4 (Node3D, CharacterBody3D) donde pilotas una nave-deslizador articulada multi-malla con alas y propulsores emisivos por una pista elevada entre torres futuristas, recogiendo núcleos de energía, esquivando barreras láser móviles y cruzando el arco de meta antes de que acabe el tiempo, con shader spatial de neón, WorldEnvironment, DirectionalLight3D, Camera3D, HUD y controles táctiles.",
+  "parentId": null,
+  "status": "done",
+  "step": "done",
+  "progress": 100,
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "brief": {
+    "generator": "hypergames-author-engine",
+    "providerId": "gemini",
+    "model": "gemini-3.6-flash",
+    "title": "Synthwave Overdrive Speeder 3D",
+    "summary": "High-octane 3D synthwave hovercraft dodger built in Godot 4 featuring an articulated multi-mesh speeder (Aero-Pulse VX-88), animated spatial neon grid shader on elevated obsidian track, procedural sky lighting, dynamic camera tracking, moving laser barriers, energy core collectibles, finish arch portal, complete HUD, and touch controls.",
+    "genre": "3D Synthwave Racing / Arcade Dodger",
+    "features": [
+      "Articulated multi-mesh hovercraft hero (central hull, canopy, wing tilting, vector thrusters, dynamic exhaust scale, CPUParticles3D trails)",
+      "Elevated 3D Mag-Rail Track with custom animated neon grid Spatial .gdshader",
+      "WorldEnvironment with procedural synthwave sky, violet ambient lighting, magenta fog, and bloom glow",
+      "DirectionalLight3D sun key light casting sharp neon shadows + OmniLight3D glow points",
+      "3rd-person camera rig with position interpolation, FOV speed stretching, and banking",
+      "Dynamic obstacle mechanics: horizontal oscillating laser barriers and collectible energy cores with hover animation",
+      "Chronos Finish Archway goal portal with glowing pillars",
+      "Full HUD with timer, score, shield bar, game over panel, victory panel, and integrated touch controls",
+      "Automated deterministicSceneTree playtest suite verifying nodes and mechanics"
+    ],
+    "controls": {
+      "Steer Left": "A / Left Arrow / On-Screen Left Button",
+      "Steer Right": "D / Right Arrow / On-Screen Right Button",
+      "Hyper-Boost": "Space / W / Up Arrow / On-Screen Boost Button"
+    },
+    "files": [
+      "README.md",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes/energy_core.tscn",
+      "scenes/finish_portal.tscn",
+      "scenes/hud.tscn",
+      "scenes/laser_barrier.tscn",
+      "scenes/main.tscn",
+      "scenes/player.tscn",
+      "scripts/energy_core.gd",
+      "scripts/finish_portal.gd",
+      "scripts/hud.gd",
+      "scripts/laser_barrier.gd",
+      "scripts/main.gd",
+      "scripts/player.gd",
+      "shaders/synthwave_grid.gdshader",
+      "tests/playtest.gd"
+    ],
+    "fileCount": 17,
+    "repairAttempts": 2,
+    "prompt": "Juego 3D de carreras y esquiva estilo synthwave en Godot 4 (Node3D, CharacterBody3D) donde pilotas una nave-deslizador articulada multi-malla con alas y propulsores emisivos por una pista elevada entre torres futuristas, recogiendo núcleos de energía, esquivando barreras láser móviles y cruzando el arco de meta antes de que acabe el tiempo, con shader spatial de neón, WorldEnvironment, DirectionalLight3D, Camera3D, HUD y controles táctiles.",
+    "designBible": {
+      "visualStyle": "Retro-Synthwave Cyberpunk 3D with glowing neon wireframes, polished dark obsidian metallic track surfaces, and vibrant emissive pulse lines.",
+      "palette": [
+        "#FF007F",
+        "#00F3FF",
+        "#1A0B2E",
+        "#FFB700",
+        "#0D0714"
+      ],
+      "atmosphere": "High-octane twilight neon horizon featuring a wireframe sun, thick magenta volumetric fog, suspended laser highways, and distant monolithic megacity silhouettes.",
+      "lightingAndShader": "WorldEnvironment with deep violet background ambient lighting, ProceduralSkyMaterial featuring a glowing horizon gradient, a DirectionalLight3D casting sharp neon magenta highlights, OmniLight3D glow points on laser gates, and a custom Spatial .gdshader with animated emissive grid lines and dynamic vertex wave bloom.",
+      "protagonist": {
+        "archetype": "Aero-Pulse Speeder VX-88 (Articulated Synthwave Hovercraft)",
+        "isHumanoid": false,
+        "silhouetteDescription": "Sharp aerodynamic wedge hull with dual pivoting vector wings, floating thruster nacelles, glowing cyan canopy, and quad emissive engine jet nodes.",
+        "rigParts": [
+          "central_hull",
+          "cockpit_canopy",
+          "left_vector_wing",
+          "right_vector_wing",
+          "left_thruster_nacelle",
+          "right_thruster_nacelle",
+          "dual_emissive_exhaust_jets",
+          "stabilizer_fin"
+        ],
+        "animationStates": [
+          "idle_hover_pulse",
+          "high_speed_bank_left",
+          "high_speed_bank_right",
+          "booster_flare",
+          "impact_sparks_recoil",
+          "victory_finish_spin"
+        ]
+      },
+      "world": {
+        "setting": "Overdrive Highway - Suspended Cyber Synthwave Sky-Track",
+        "parallaxLayers": [
+          "Retro Wireframe Sun Sphere",
+          "Distant Synth Tower Megacity Horizon",
+          "Laser Lattice Sky Canopy",
+          "Mag-Rail Support Pillars"
+        ],
+        "playableTerrain": [
+          "Elevated Ribbed Metallic Track",
+          "Banked High-Speed Curved Segments",
+          "Cyan Energy Boost Strips",
+          "Hexagonal Archway Finish Portal"
+        ],
+        "environmentalProps": [
+          "Monolithic Skyscrapers with Animated Emissive Windows",
+          "Holographic Speed Direction Arrows",
+          "Pulse Grid Energy Relays",
+          "Laser Barrier Gantry Towers"
+        ],
+        "cameraBehavior": "Third-person dynamic follow Camera3D with smooth roll banking during turns, FOV expansion during hyper-boost, and subtle camera shake on close-call obstacle passes."
+      },
+      "cohesion": {
+        "obstaclesAndEnemies": [
+          "Oscillating Horizontal Crimson Laser Barriers",
+          "Rotating Tri-Beam Synth Gates",
+          "Stasis Field Repulsor Mines",
+          "Moving Track Disruption Nodes"
+        ],
+        "collectiblesAndObjectives": [
+          "Overcharge Energy Cores (+3 Seconds Time)",
+          "Hyper-Shield Modules (Damage Protection)",
+          "Chronos Finish Archway (Stage Goal)"
+        ],
+        "thematicRationale": "The player pilots an illegal high-speed cyber-speeder along suspended power tracks to extract plasma cores and escape the sector grid before security forces shut down track energy."
+      },
+      "gameplay": {
+        "coreLoop": "Accelerate down the elevated neon highway, steer smoothly across lanes with touch/keyboard controls, collect glowing energy cores to keep the timer active, and weave around moving laser barriers.",
+        "winCondition": "Cross the Chronos Finish Gate archway before the countdown timer hits zero.",
+        "lossCondition": "The countdown reaches 00:00 or shield structural integrity is depleted from colliding with laser barriers.",
+        "feelAndJuice": "Dynamic high-speed camera FOV stretches, multi-mesh thruster particle trails, light bursts on core pickup, screen distortion on laser hits, and ultra-responsive banking tilt."
+      }
+    }
+  },
+  "staticAudit": {
+    "status": "passed",
+    "checkedAt": 1796824589144,
+    "fileCount": 17,
+    "sceneCount": 6,
+    "scriptCount": 7,
+    "shaderCount": 1,
+    "svgCount": 0,
+    "findings": [],
+    "scenes": [
+      {
+        "path": "scenes/player.tscn",
+        "nodeCount": 12,
+        "externalResources": [
+          "res://scripts/player.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Player",
+            "type": "CharacterBody3D",
+            "parent": "<root>",
+            "script": "res://scripts/player.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "VisualRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "CentralHull",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "CockpitCanopy",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "LeftVectorWing",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "RightVectorWing",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "LeftThruster",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "RightThruster",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "LeftExhaust",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "RightExhaust",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "TrailParticles",
+            "type": "CPUParticles3D",
+            "parent": "VisualRig"
+          }
+        ]
+      },
+      {
+        "path": "scenes/energy_core.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/energy_core.gd"
+        ],
+        "nodes": [
+          {
+            "name": "EnergyCore",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/energy_core.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "GlowLight",
+            "type": "OmniLight3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/laser_barrier.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/laser_barrier.gd"
+        ],
+        "nodes": [
+          {
+            "name": "LaserBarrier",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/laser_barrier.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "LaserLight",
+            "type": "OmniLight3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/finish_portal.tscn",
+        "nodeCount": 6,
+        "externalResources": [
+          "res://scripts/finish_portal.gd"
+        ],
+        "nodes": [
+          {
+            "name": "FinishPortal",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/finish_portal.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "ArchTop",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "PillarLeft",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "PillarRight",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "PortalLight",
+            "type": "OmniLight3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/hud.tscn",
+        "nodeCount": 22,
+        "externalResources": [
+          "res://scripts/hud.gd"
+        ],
+        "nodes": [
+          {
+            "name": "HUD",
+            "type": "CanvasLayer",
+            "parent": "<root>",
+            "script": "res://scripts/hud.gd"
+          },
+          {
+            "name": "Control",
+            "type": "Control",
+            "parent": "."
+          },
+          {
+            "name": "Header",
+            "type": "HBoxContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "TimeTitle",
+            "type": "Label",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "TimeValue",
+            "type": "Label",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "Spacer1",
+            "type": "Control",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "ShieldTitle",
+            "type": "Label",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "ShieldBar",
+            "type": "ProgressBar",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "Spacer2",
+            "type": "Control",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "ScoreTitle",
+            "type": "Label",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "ScoreValue",
+            "type": "Label",
+            "parent": "Control/Header"
+          },
+          {
+            "name": "TouchControls",
+            "type": "Control",
+            "parent": "Control"
+          },
+          {
+            "name": "BtnLeft",
+            "type": "Button",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "BtnRight",
+            "type": "Button",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "BtnBoost",
+            "type": "Button",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "GameOverPanel",
+            "type": "VBoxContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "Title",
+            "type": "Label",
+            "parent": "Control/GameOverPanel"
+          },
+          {
+            "name": "RestartBtn",
+            "type": "Button",
+            "parent": "Control/GameOverPanel"
+          },
+          {
+            "name": "VictoryPanel",
+            "type": "VBoxContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "Title",
+            "type": "Label",
+            "parent": "Control/VictoryPanel"
+          },
+          {
+            "name": "FinalScoreLabel",
+            "type": "Label",
+            "parent": "Control/VictoryPanel"
+          },
+          {
+            "name": "WinRestartBtn",
+            "type": "Button",
+            "parent": "Control/VictoryPanel"
+          }
+        ]
+      },
+      {
+        "path": "scenes/main.tscn",
+        "nodeCount": 20,
+        "externalResources": [
+          "res://scripts/main.gd",
+          "res://shaders/synthwave_grid.gdshader",
+          "res://scenes/player.tscn",
+          "res://scenes/energy_core.tscn",
+          "res://scenes/laser_barrier.tscn",
+          "res://scenes/finish_portal.tscn",
+          "res://scenes/hud.tscn"
+        ],
+        "nodes": [
+          {
+            "name": "Main",
+            "type": "Node3D",
+            "parent": "<root>",
+            "script": "res://scripts/main.gd"
+          },
+          {
+            "name": "WorldEnvironment",
+            "type": "WorldEnvironment",
+            "parent": "."
+          },
+          {
+            "name": "SunLight",
+            "type": "DirectionalLight3D",
+            "parent": "."
+          },
+          {
+            "name": "Track",
+            "type": "StaticBody3D",
+            "parent": "."
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "Track"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "Track"
+          },
+          {
+            "name": "CameraRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Camera3D",
+            "type": "Camera3D",
+            "parent": "CameraRig"
+          },
+          {
+            "name": "Player",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "EnergyCore1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "EnergyCore2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "EnergyCore3",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "EnergyCore4",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "EnergyCore5",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "LaserBarrier1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "LaserBarrier2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "LaserBarrier3",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "LaserBarrier4",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "FinishPortal",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "HUD",
+            "type": "Instance",
+            "parent": "."
+          }
+        ]
+      }
+    ],
+    "qualityMetrics": {
+      "dimension": "3D",
+      "hasArticulatedCharacter": true,
+      "hasParallaxWorld": true,
+      "hasAtmosphereOrShader": true,
+      "avgSvgPrimitives": 0
+    }
+  },
+  "godotVerification": {
+    "status": "skipped",
+    "stage": "probe",
+    "godotPath": null,
+    "godotVersion": null,
+    "detail": "Godot headless binary not installed in this container runtime. Static GDScript 2.0 / TSCN / Shader audit ran instead; engine verification is honestly marked skipped.",
+    "errors": [],
+    "warnings": [],
+    "playtestStatus": "skipped"
+  },
+  "artifact": {
+    "filename": "hipergames_hg_mxg6tdmm_78369e.zip",
+    "sizeBytes": 14299,
+    "sha256": "ce78fbe75f8c78475f817a69e08f95eac2d3a9df07712505f6f3ea6ff4ed13b1",
+    "createdAt": 1796824589182
+  },
+  "github": null,
+  "logs": [
+    {
+      "timestamp": "13:52:14",
+      "level": "info",
+      "stage": "planning",
+      "message": "Probing runtime environment and Godot ClassDB..."
+    },
+    {
+      "timestamp": "13:52:14",
+      "level": "info",
+      "stage": "planning",
+      "message": "No local Godot binary installed; targeting Godot 4.7 API + deterministic static AST audit."
+    },
+    {
+      "timestamp": "13:52:14",
+      "level": "info",
+      "stage": "planning",
+      "message": "Designing 3D visual identity, articulated mesh rig, and spatial world architecture..."
+    },
+    {
+      "timestamp": "13:52:26",
+      "level": "info",
+      "stage": "planning",
+      "message": "Art Bible ready (Retro-Synthwave Cyberpunk 3D with glowing neon wireframes, polished dark obsidian metallic track surfaces, and vibrant emissive pulse lines.): hero=Aero-Pulse Speeder VX-88 (Articulated Synthwave Hovercraft) [central_hull, cockpit_canopy, left_vector_wing, right_vector_wing, left_thruster_nacelle, right_thruster_nacelle, dual_emissive_exhaust_jets, stabilizer_fin], world=\"Overdrive Highway - Suspended Cyber Synthwave Sky-Track\"."
+    },
+    {
+      "timestamp": "13:52:26",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Authoring complete 3D Godot 4 project with gemini/gemini-3.6-flash..."
+    },
+    {
+      "timestamp": "13:54:05",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "13:54:16",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "13:54:26",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract & quality audit found 5 defect(s). Running autonomous repair pass 1/2..."
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [tests/playtest.gd] (required-file) Missing required project file: tests/playtest.gd"
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [project.godot] (main-scene-exists) Declared main scene res://scenes/main.tscn is missing from the manifest."
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [shaders/synthwave_grid.gdshader] (shader-assigned) shaders/synthwave_grid.gdshader is an orphan shader not assigned to any ShaderMaterial in a scene or script."
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/] (world-depth-3d) 3D game scenes must include Camera3D and at least one 3D light (DirectionalLight3D/OmniLight3D/SpotLight3D)."
+    },
+    {
+      "timestamp": "13:54:28",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/] (world-environment-3d) 3D game scenes must include a WorldEnvironment with Environment/ProceduralSkyMaterial for sky, ambient lighting, and depth."
+    },
+    {
+      "timestamp": "13:54:54",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "13:55:04",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "13:55:15",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "13:55:25",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "13:55:34",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract & quality audit found 3 defect(s). Running autonomous repair pass 2/2..."
+    },
+    {
+      "timestamp": "13:55:34",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [tests/playtest.gd] (required-file) Missing required project file: tests/playtest.gd"
+    },
+    {
+      "timestamp": "13:55:34",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/main.tscn] (tscn-non-empty) scenes/main.tscn defines zero [node] elements."
+    },
+    {
+      "timestamp": "13:55:34",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/] (world-depth-3d) 3D game scenes must include Camera3D and at least one 3D light (DirectionalLight3D/OmniLight3D/SpotLight3D)."
+    },
+    {
+      "timestamp": "13:55:53",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "13:56:00",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "13:56:08",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "13:56:15",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "13:56:22",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "13:56:29",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Static Godot 4 audit passed: 6 scene(s), 7 script(s), 1 shader(s), 0 SVG asset(s) | rig=ok, parallax=ok, fx=ok, svgAvg=0."
+    },
+    {
+      "timestamp": "13:56:29",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Godot headless binary not installed in this container runtime. Static GDScript 2.0 / TSCN / Shader audit ran instead; engine verification is honestly marked skipped."
+    },
+    {
+      "timestamp": "13:56:29",
+      "level": "success",
+      "stage": "packaging",
+      "message": "Packaged hipergames_hg_mxg6tdmm_78369e.zip (14 KB, sha256 ce78fbe75f8c...)."
+    }
+  ],
+  "error": null,
+  "createdAt": 1796824334398,
+  "updatedAt": 1796824589183
+}

@@ -1,0 +1,123 @@
+{
+  "generator": "hypergames-author-engine",
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "title": "Aether Explorer: Basalt Islands 3D",
+  "summary": "3D third-person articulated sci-fi platformer set on floating basalt islands above a sea of clouds. Features articulated character mesh rig with procedural stride animation, jetpack thrusters, rotating energy crystals, patrolling sentinel drones, emissive spatial portal shader, high-altitude ProceduralSkyMaterial atmosphere, and full touch HUD.",
+  "genre": "3D Platformer / Sci-Fi Adventure",
+  "features": [
+    "3D Articulated CharacterBody3D explorer with limb animation and double-jump thruster particles",
+    "Floating basalt island geometry with physics collision and spatial lighting",
+    "WorldEnvironment featuring ProceduralSkyMaterial, sunset atmosphere, volumetric cloud fog, and key DirectionalLight3D shadows",
+    "Animated spatial .gdshader for emissive portal warping with vertex displacement",
+    "5 floating energy crystals to collect, charging the ancient portal",
+    "Patrolling sentinel drones with red searchlights and damage triggers",
+    "Comprehensive HUD with health bar, crystal counter, touch controls, and restart support",
+    "Deterministic automated playtest suite verifying node hierarchy, damage mechanics, and game flow"
+  ],
+  "controls": {
+    "Move Forward": "W / Up Arrow / On-Screen Up Button",
+    "Move Backward": "S / Down Arrow / On-Screen Down Button",
+    "Move Left": "A / Left Arrow / On-Screen Left Button",
+    "Move Right": "D / Right Arrow / On-Screen Right Button",
+    "Double Jump / Jetpack": "Spacebar / On-Screen Jump Button"
+  },
+  "files": [
+    "README.md",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/crystal.tscn",
+    "scenes/drone.tscn",
+    "scenes/hud.tscn",
+    "scenes/main.tscn",
+    "scenes/player.tscn",
+    "scenes/portal.tscn",
+    "scripts/crystal.gd",
+    "scripts/drone.gd",
+    "scripts/hud.gd",
+    "scripts/main.gd",
+    "scripts/player.gd",
+    "scripts/portal.gd",
+    "shaders/portal.gdshader",
+    "tests/playtest.gd"
+  ],
+  "fileCount": 17,
+  "repairAttempts": 1,
+  "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) sobre un explorador articulado en islas flotantes de basalto sobre un mar de nubes, con cristales energéticos giratorios para recolectar, drones guardianes que patrullan, portal de victoria con shader spatial emisivo, WorldEnvironment con ProceduralSkyMaterial, DirectionalLight3D, HUD de puntuación/salud y controles táctiles.",
+  "designBible": {
+    "visualStyle": "Stylized 3D low-poly sci-fi adventure with crisp hexagonal dark basalt columns, vibrant glowing energy highlights, clean geometric silhouettes, and dramatic high-altitude atmosphere.",
+    "palette": [
+      "#1B1E2B",
+      "#00F0FF",
+      "#FF3366",
+      "#FFC700",
+      "#6B46C1",
+      "#8899A6"
+    ],
+    "atmosphere": "Ethereal high-altitude sky sanctuary suspended above a dense sea of volumetric clouds, bathed in golden twilight light with dynamic particle embers blowing in the wind.",
+    "lightingAndShader": "WorldEnvironment using ProceduralSkyMaterial with warm sunset hues, a key DirectionalLight3D casting sharp shadow maps, localized cyan/magenta OmniLight3D nodes on collectibles, and custom spatial .gdshader files for glowing crystal rim lighting and an animated vertex-displaced emissive portal.",
+    "protagonist": {
+      "archetype": "Aether Explorer Vane",
+      "isHumanoid": true,
+      "silhouetteDescription": "Agile sci-fi explorer featuring a rounded helmet with glowing cyan visor, reinforced torso harness, twin thruster backpack pods, articulated joint limbs, and magnetic boots.",
+      "rigParts": [
+        "head_visor",
+        "torso_harness",
+        "left_shoulder_arm",
+        "right_shoulder_arm",
+        "left_thigh_boot",
+        "right_thigh_boot",
+        "backpack_thrusters",
+        "grapple_scout_tool"
+      ],
+      "animationStates": [
+        "idle_breathing_hover",
+        "run_forward_stride",
+        "air_jump_jet_boost",
+        "damage_stun_recoil",
+        "portal_transcendence_celebration"
+      ]
+    },
+    "world": {
+      "setting": "Floating basalt archipelago suspended over an infinite cloud sea in the upper troposphere of a shattered relic world.",
+      "parallaxLayers": [
+        "ProceduralSkyMaterial twilight sky gradient with distant floating megastructures",
+        "Cloud sea fog plane with volumetric depth shader",
+        "Far basalt spires floating in low gravity",
+        "Foreground basalt island clusters with glowing energy veins"
+      ],
+      "playableTerrain": [
+        "Central Basalt Sanctuary Island made of hexagonal column meshes",
+        "Stepping Stone Hex Pillars with dynamic vertical hovering movement",
+        "Ancient Aether Gate Platform with carved runic basalt slabs",
+        "Collapsing Basalt Bridge segments that crumble under foot"
+      ],
+      "environmentalProps": [
+        "Spinning Sky-Relic Monoliths",
+        "Floating Basalt Hex-Columns with cyan emissive conduits",
+        "Volumetric Cloud-Sea Emitter Planes",
+        "Aether Beacons with glowing omni point lights"
+      ],
+      "cameraBehavior": "Smooth SpringArm3D third-person follow camera with collision prevention, dynamic roll tilt during turns, lock-on target offset, and dramatic zoom-in during portal activation."
+    },
+    "cohesion": {
+      "obstaclesAndEnemies": [
+        "Sentinel Guardian Drones featuring red searchlight cones and linear patrol routes",
+        "Unstable Basalt Hexes that crumble 1.5 seconds after stepping on them",
+        "Void Abyssal Winds pushing players off narrow basalt paths"
+      ],
+      "collectiblesAndObjectives": [
+        "Aetheric Energy Crystals (spinning octahedrons with cyan light trails; collect 5 to charge the portal)",
+        "Core Relic Shards (optional high-score items)",
+        "Ancient Portal Altar (the extraction exit requiring full crystal charge)"
+      ],
+      "thematicRationale": "The explorer seeks ancient energy sources left by a skyfaring civilization; automated guardian drones defend the ruins, and the energy crystals power the extraction portal back to the surface."
+    },
+    "gameplay": {
+      "coreLoop": "Navigate floating basalt platforms in 3D, double-jump across gaps with thrusters, dodge sentinel drone searchlights, gather 5 floating crystals to charge the portal, and reach the activated emissive gate.",
+      "winCondition": "Collect all 5 Aetheric Energy Crystals and enter the glowing victory portal trigger.",
+      "lossCondition": "Health bar depleted by drone lasers or falling down into the cloud sea void.",
+      "feelAndJuice": "Responsive CharacterBody3D controls with double-jump thruster particle bursts, camera shake on drone hits, metallic footprint step audio/effects, dynamic omni-light pulses on crystal collection, and emissive spatial portal warp shaders."
+    }
+  }
+}

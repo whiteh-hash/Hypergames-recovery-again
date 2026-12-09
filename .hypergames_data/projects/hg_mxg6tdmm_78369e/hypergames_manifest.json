@@ -1,0 +1,123 @@
+{
+  "generator": "hypergames-author-engine",
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "title": "Synthwave Overdrive Speeder 3D",
+  "summary": "High-octane 3D synthwave hovercraft dodger built in Godot 4 featuring an articulated multi-mesh speeder (Aero-Pulse VX-88), animated spatial neon grid shader on elevated obsidian track, procedural sky lighting, dynamic camera tracking, moving laser barriers, energy core collectibles, finish arch portal, complete HUD, and touch controls.",
+  "genre": "3D Synthwave Racing / Arcade Dodger",
+  "features": [
+    "Articulated multi-mesh hovercraft hero (central hull, canopy, wing tilting, vector thrusters, dynamic exhaust scale, CPUParticles3D trails)",
+    "Elevated 3D Mag-Rail Track with custom animated neon grid Spatial .gdshader",
+    "WorldEnvironment with procedural synthwave sky, violet ambient lighting, magenta fog, and bloom glow",
+    "DirectionalLight3D sun key light casting sharp neon shadows + OmniLight3D glow points",
+    "3rd-person camera rig with position interpolation, FOV speed stretching, and banking",
+    "Dynamic obstacle mechanics: horizontal oscillating laser barriers and collectible energy cores with hover animation",
+    "Chronos Finish Archway goal portal with glowing pillars",
+    "Full HUD with timer, score, shield bar, game over panel, victory panel, and integrated touch controls",
+    "Automated deterministicSceneTree playtest suite verifying nodes and mechanics"
+  ],
+  "controls": {
+    "Steer Left": "A / Left Arrow / On-Screen Left Button",
+    "Steer Right": "D / Right Arrow / On-Screen Right Button",
+    "Hyper-Boost": "Space / W / Up Arrow / On-Screen Boost Button"
+  },
+  "files": [
+    "README.md",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/energy_core.tscn",
+    "scenes/finish_portal.tscn",
+    "scenes/hud.tscn",
+    "scenes/laser_barrier.tscn",
+    "scenes/main.tscn",
+    "scenes/player.tscn",
+    "scripts/energy_core.gd",
+    "scripts/finish_portal.gd",
+    "scripts/hud.gd",
+    "scripts/laser_barrier.gd",
+    "scripts/main.gd",
+    "scripts/player.gd",
+    "shaders/synthwave_grid.gdshader",
+    "tests/playtest.gd"
+  ],
+  "fileCount": 17,
+  "repairAttempts": 2,
+  "prompt": "Juego 3D de carreras y esquiva estilo synthwave en Godot 4 (Node3D, CharacterBody3D) donde pilotas una nave-deslizador articulada multi-malla con alas y propulsores emisivos por una pista elevada entre torres futuristas, recogiendo núcleos de energía, esquivando barreras láser móviles y cruzando el arco de meta antes de que acabe el tiempo, con shader spatial de neón, WorldEnvironment, DirectionalLight3D, Camera3D, HUD y controles táctiles.",
+  "designBible": {
+    "visualStyle": "Retro-Synthwave Cyberpunk 3D with glowing neon wireframes, polished dark obsidian metallic track surfaces, and vibrant emissive pulse lines.",
+    "palette": [
+      "#FF007F",
+      "#00F3FF",
+      "#1A0B2E",
+      "#FFB700",
+      "#0D0714"
+    ],
+    "atmosphere": "High-octane twilight neon horizon featuring a wireframe sun, thick magenta volumetric fog, suspended laser highways, and distant monolithic megacity silhouettes.",
+    "lightingAndShader": "WorldEnvironment with deep violet background ambient lighting, ProceduralSkyMaterial featuring a glowing horizon gradient, a DirectionalLight3D casting sharp neon magenta highlights, OmniLight3D glow points on laser gates, and a custom Spatial .gdshader with animated emissive grid lines and dynamic vertex wave bloom.",
+    "protagonist": {
+      "archetype": "Aero-Pulse Speeder VX-88 (Articulated Synthwave Hovercraft)",
+      "isHumanoid": false,
+      "silhouetteDescription": "Sharp aerodynamic wedge hull with dual pivoting vector wings, floating thruster nacelles, glowing cyan canopy, and quad emissive engine jet nodes.",
+      "rigParts": [
+        "central_hull",
+        "cockpit_canopy",
+        "left_vector_wing",
+        "right_vector_wing",
+        "left_thruster_nacelle",
+        "right_thruster_nacelle",
+        "dual_emissive_exhaust_jets",
+        "stabilizer_fin"
+      ],
+      "animationStates": [
+        "idle_hover_pulse",
+        "high_speed_bank_left",
+        "high_speed_bank_right",
+        "booster_flare",
+        "impact_sparks_recoil",
+        "victory_finish_spin"
+      ]
+    },
+    "world": {
+      "setting": "Overdrive Highway - Suspended Cyber Synthwave Sky-Track",
+      "parallaxLayers": [
+        "Retro Wireframe Sun Sphere",
+        "Distant Synth Tower Megacity Horizon",
+        "Laser Lattice Sky Canopy",
+        "Mag-Rail Support Pillars"
+      ],
+      "playableTerrain": [
+        "Elevated Ribbed Metallic Track",
+        "Banked High-Speed Curved Segments",
+        "Cyan Energy Boost Strips",
+        "Hexagonal Archway Finish Portal"
+      ],
+      "environmentalProps": [
+        "Monolithic Skyscrapers with Animated Emissive Windows",
+        "Holographic Speed Direction Arrows",
+        "Pulse Grid Energy Relays",
+        "Laser Barrier Gantry Towers"
+      ],
+      "cameraBehavior": "Third-person dynamic follow Camera3D with smooth roll banking during turns, FOV expansion during hyper-boost, and subtle camera shake on close-call obstacle passes."
+    },
+    "cohesion": {
+      "obstaclesAndEnemies": [
+        "Oscillating Horizontal Crimson Laser Barriers",
+        "Rotating Tri-Beam Synth Gates",
+        "Stasis Field Repulsor Mines",
+        "Moving Track Disruption Nodes"
+      ],
+      "collectiblesAndObjectives": [
+        "Overcharge Energy Cores (+3 Seconds Time)",
+        "Hyper-Shield Modules (Damage Protection)",
+        "Chronos Finish Archway (Stage Goal)"
+      ],
+      "thematicRationale": "The player pilots an illegal high-speed cyber-speeder along suspended power tracks to extract plasma cores and escape the sector grid before security forces shut down track energy."
+    },
+    "gameplay": {
+      "coreLoop": "Accelerate down the elevated neon highway, steer smoothly across lanes with touch/keyboard controls, collect glowing energy cores to keep the timer active, and weave around moving laser barriers.",
+      "winCondition": "Cross the Chronos Finish Gate archway before the countdown timer hits zero.",
+      "lossCondition": "The countdown reaches 00:00 or shield structural integrity is depleted from colliding with laser barriers.",
+      "feelAndJuice": "Dynamic high-speed camera FOV stretches, multi-mesh thruster particle trails, light bursts on core pickup, screen distortion on laser hits, and ultra-responsive banking tilt."
+    }
+  }
+}

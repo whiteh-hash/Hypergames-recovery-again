@@ -1,21 +1,28 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, FileCode2, FileImage, FileText, Search } from 'lucide-react';
 
 interface FileExplorerProps {
   files: Record<string, string>;
   loading: boolean;
+  initialPath?: string;
 }
 
-export function FileExplorer({ files, loading }: FileExplorerProps) {
+export function FileExplorer({ files, loading, initialPath }: FileExplorerProps) {
   const fileList = useMemo(() => Object.keys(files).sort(), [files]);
   const [selectedPath, setSelectedPath] = useState<string>('');
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    setSelectedPath(initialPath || '');
+  }, [initialPath]);
+
   const activePath =
     selectedPath && files[selectedPath] !== undefined
       ? selectedPath
-      : fileList.find((f) => f.endsWith('.gd')) || fileList[0] || '';
+      : initialPath && files[initialPath] !== undefined
+        ? initialPath
+        : fileList.find((f) => f.endsWith('.gd')) || fileList[0] || '';
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

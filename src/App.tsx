@@ -37,9 +37,11 @@ import {
 import { AuditPanel } from './components/AuditPanel';
 import { DiagnosticsView } from './components/DiagnosticsView';
 import { FileExplorer } from './components/FileExplorer';
+import { Godot3DPreview } from './components/Godot3DPreview';
 import { IntegrationsView } from './components/IntegrationsView';
 import { ProjectsTable } from './components/ProjectsTable';
 import { SceneInspector } from './components/SceneInspector';
+import { isProject3D } from './utils/tscn3dParser';
 import type {
   BundleInfo,
   GitHubAccountStatus,
@@ -67,7 +69,7 @@ const STEP_LABELS: Record<string, string> = {
 const QUICK_IDEAS = [
   'Juego de plataformas 2D en Godot 4 sobre un mensajero espacial con doble salto, gravedad variable, monedas de energía en SVG, shader de estela y cámara suave.',
   'Top-down tactical arena shooter 2D con enemigos que flanquean, oleadas progresivas, dash con cooldown, HUD de vida/puntuación y controles táctiles + teclado.',
-  'Puzzle 3D minimalista en Node3D donde rotas un tablero iluminado para guiar una esfera hacia el portal evitando trampas con shader emisivo.',
+  'Aventura 3D en tercera persona (Node3D, CharacterBody3D) sobre un explorador articulado en islas flotantes de basalto con cristales energéticos, drones guardianes, portal con shader spatial y controles táctiles.',
 ];
 
 export default function App() {
@@ -79,6 +81,7 @@ export default function App() {
   const [jobs, setJobs] = useState<JobRecord[]>([]);
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [activeFiles, setActiveFiles] = useState<Record<string, string>>({});
+  const [selectedFilePath, setSelectedFilePath] = useState<string>('');
   const [filesLoading, setFilesLoading] = useState(false);
 
   const [provider, setProvider] = useState<PublicProviderStatus | null>(null);
@@ -151,6 +154,7 @@ export default function App() {
 
   // Load files from disk when job finishes or user switches active job
   useEffect(() => {
+    setSelectedFilePath('');
     if (!activeJob || activeJob.status !== 'done') {
       setActiveFiles({});
       return;
@@ -368,6 +372,11 @@ export default function App() {
                   }`}
                 >
                   <div className="font-medium truncate">
+                    {job.staticAudit?.qualityMetrics?.dimension === '3D' && (
+                      <span className="font-mono text-[10px] text-sky-600 dark:text-sky-400 mr-1.5">
+                        [3D]
+                      </span>
+                    )}
                     {job.brief?.title || job.prompt}
                   </div>
                   <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
@@ -449,6 +458,36 @@ export default function App() {
             </button>
           </div>
         </header>
+
+        <div className="lg:hidden px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-1.5 overflow-x-auto">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = nav === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setNav(item.id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+                    : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+          <a
+            href="/api/bundle/download"
+            download="hypergames-studio-termux.tar.gz"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white whitespace-nowrap shrink-0 ml-auto"
+          >
+            <Download className="w-3.5 h-3.5 shrink-0" />
+            <span>Termux .tar.gz</span>
+          </a>
+        </div>
 
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
           {nav === 'projects' && (
@@ -658,6 +697,13 @@ export default function App() {
 
               {studioTab === 'overview' && (
                 <div className="space-y-6">
+                  {isProject3D(activeFiles) && (
+                    <Godot3DPreview
+                      files={activeFiles}
+                      title={activeJob.brief?.title}
+                    />
+                  )}
+
                   <AuditPanel
                     staticAudit={activeJob.staticAudit}
                     godotVerification={activeJob.godotVerification}
@@ -732,6 +778,55 @@ export default function App() {
                             Derrota: {activeJob.brief.designBible.gameplay.lossCondition}
                           </div>
                         </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {Object.keys(activeFiles).some((p) => p.endsWith('.svg')) && (
+                    <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-5 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                            Arte generado del proyecto (sprites, rig y entorno SVG)
+                          </h3>
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                            Pulsa cualquier recurso para inspeccionar su código en Archivos y SVG.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setStudioTab('files')}
+                          className="text-xs text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Ver todos los archivos
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        {Object.entries(activeFiles)
+                          .filter(([p]) => p.endsWith('.svg'))
+                          .sort(([a], [b]) => a.localeCompare(b))
+                          .map(([filePath, svgContent]) => (
+                            <button
+                              key={filePath}
+                              type="button"
+                              onClick={() => {
+                                setSelectedFilePath(filePath);
+                                setStudioTab('files');
+                              }}
+                              className="group border border-slate-200 dark:border-slate-800 rounded-md p-2.5 bg-slate-950/90 hover:border-blue-500/60 transition-colors text-left space-y-2"
+                            >
+                              <div className="h-16 flex items-center justify-center overflow-hidden">
+                                <img
+                                  src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgContent)}`}
+                                  alt={filePath}
+                                  className="max-w-full max-h-full object-contain"
+                                />
+                              </div>
+                              <div className="text-[11px] font-mono text-slate-300 group-hover:text-blue-300 truncate">
+                                {filePath.replace(/^assets\//, '')}
+                              </div>
+                            </button>
+                          ))}
                       </div>
                     </div>
                   )}
@@ -870,11 +965,23 @@ export default function App() {
               )}
 
               {studioTab === 'files' && (
-                <FileExplorer files={activeFiles} loading={filesLoading} />
+                <FileExplorer
+                  files={activeFiles}
+                  loading={filesLoading}
+                  initialPath={selectedFilePath}
+                />
               )}
 
               {studioTab === 'scenes' && (
-                <SceneInspector scenes={activeJob.staticAudit?.scenes || []} />
+                <div className="space-y-6">
+                  {isProject3D(activeFiles) && (
+                    <Godot3DPreview
+                      files={activeFiles}
+                      title={activeJob.brief?.title}
+                    />
+                  )}
+                  <SceneInspector scenes={activeJob.staticAudit?.scenes || []} />
+                </div>
               )}
 
               {studioTab === 'logs' && (

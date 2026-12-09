@@ -1,0 +1,106 @@
+[gd_scene load_steps=12 format=3 uid="uid://bplayer001"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_torso"]
+albedo_color = Color(0.105, 0.117, 0.168, 1.0)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+material = SubResource("StandardMaterial3D_torso")
+size = Vector3(0.5, 0.6, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.2, 0.22, 0.3, 1.0)
+metallic = 0.6
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_head")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
+albedo_color = Color(0.0, 0.94, 1.0, 1.0)
+emission_enabled = true
+emission = Color(0.0, 0.94, 1.0, 1.0)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = SubResource("StandardMaterial3D_visor")
+size = Vector3(0.3, 0.1, 0.15)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_limb"]
+material = SubResource("StandardMaterial3D_torso")
+radius = 0.08
+height = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thruster"]
+albedo_color = Color(0.0, 0.94, 1.0, 1.0)
+emission_enabled = true
+emission = Color(0.0, 0.94, 1.0, 1.0)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_particle"]
+material = SubResource("StandardMaterial3D_thruster")
+radius = 0.06
+height = 0.12
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="VisualRig" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_torso")
+
+[node name="Head" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Visor" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.15)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="LeftArm" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.15, 0)
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="RightArm" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.15, 0)
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.45, 0)
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="RightLeg" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.45, 0)
+mesh = SubResource("CapsuleMesh_limb")
+
+[node name="ThrusterParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+emitting = false
+one_shot = true
+explosiveness = 0.8
+mesh = SubResource("SphereMesh_particle")
+direction = Vector3(0, -1, 0)
+spread = 20.0
+gravity = Vector3(0, -5, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 2.5, 4.5)
+current = true

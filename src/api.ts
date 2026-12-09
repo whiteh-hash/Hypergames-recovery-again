@@ -120,6 +120,28 @@ export async function removeGitHubToken(): Promise<GitHubAccountStatus> {
   });
 }
 
+export async function clearAllCredentials(): Promise<{
+  cleared: boolean;
+  provider: PublicProviderStatus;
+  github: GitHubAccountStatus;
+}> {
+  return requestJson('/api/credentials', { method: 'DELETE' });
+}
+
+export async function publishWorkspaceToGitHub(payload: {
+  repoName?: string;
+  isPrivate?: boolean;
+}): Promise<GitHubPublishInfo> {
+  const data = await requestJson<{ github: GitHubPublishInfo }>(
+    '/api/github/publish-workspace',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }
+  );
+  return data.github;
+}
+
 export async function fetchDiagnostics(): Promise<HostDiagnostics> {
   return requestJson<HostDiagnostics>('/api/diagnostics');
 }

@@ -8,6 +8,7 @@ import { collectHostDiagnostics } from './server/diagnostics.ts';
 import {
   disconnectGitHub,
   publishJobToGitHub,
+  publishWorkspaceToGitHub,
   verifyAndSaveGitHubToken,
 } from './server/githubPublisher.ts';
 import {
@@ -15,8 +16,10 @@ import {
   runAuthoringPipeline,
   verifyExternalOpenAICompatible,
 } from './server/llmEngine.ts';
+import { packageProjectZip } from './server/packager.ts';
 import {
   ARTIFACTS_DIR,
+  clearExternalProvider,
   ensureDataDirs,
   getPublicGitHubStatus,
   jobStore,
@@ -189,6 +192,29 @@ async function startServer() {
     res.json(getPublicGitHubStatus());
   });
 
+  app.delete('/api/credentials', (_req, res) => {
+    clearExternalProvider();
+    disconnectGitHub();
+    res.json({
+      cleared: true,
+      provider: getPublicProviderStatus(),
+      github: getPublicGitHubStatus(),
+    });
+  });
+
+  app.post('/api/github/publish-workspace', async (req, res) => {
+    try {
+      const published = await publishWorkspaceToGitHub({
+        repoName: req.body?.repoName,
+        isPrivate: req.body?.isPrivate ?? true,
+        commitMessage: req.body?.commitMessage,
+      });
+      res.json({ github: published });
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
+  });
+
   // ── Jobs & Authoring Pipeline ──────────────────────────────────────────
   app.get('/api/jobs', (_req, res) => {
     res.json({ jobs: jobStore.list() });
@@ -274,6 +300,7 @@ async function startServer() {
       return;
     }
 
+    const binaryExts = new Set(['.png', '.jpg', '.jpeg', '.webp', '.glb', '.gltf', '.bin', '.ogg', '.wav', '.mp3', '.ttf', '.otf']);
     const files: Record<string, string> = {};
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -283,7 +310,13 @@ async function startServer() {
           walk(full);
         } else if (entry.isFile()) {
           const rel = path.relative(projectDir, full).replace(/\\/g, '/');
-          files[rel] = fs.readFileSync(full, 'utf-8');
+          const ext = path.posix.extname(rel).toLowerCase();
+          if (binaryExts.has(ext)) {
+            const sz = fs.statSync(full).size;
+            files[rel] = `[binary asset: ${rel} (${sz} bytes)]`;
+          } else {
+            files[rel] = fs.readFileSync(full, 'utf-8');
+          }
         }
       }
     };
@@ -343,18 +376,28 @@ async function startServer() {
     res.json({ deleted: true });
   });
 
-  app.get('/api/jobs/:jobId/artifact', (req, res) => {
+  app.get('/api/jobs/:jobId/artifact', async (req, res) => {
     const job = jobStore.get(req.params.jobId);
-    if (!job || !job.artifact) {
-      res.status(404).json({ error: 'ZIP artifact not ready.' });
+    if (!job) {
+      res.status(404).json({ error: 'Job not found.' });
       return;
     }
-    const zipPath = path.join(ARTIFACTS_DIR, job.artifact.filename);
+    const projectDir = path.join(PROJECTS_DIR, job.jobId);
+    const filename = job.artifact?.filename || `hipergames_${job.jobId}.zip`;
+    let zipPath = path.join(ARTIFACTS_DIR, filename);
+
     if (!fs.existsSync(zipPath)) {
-      res.status(404).json({ error: 'Artifact file missing on disk.' });
-      return;
+      if (!fs.existsSync(projectDir)) {
+        res.status(404).json({ error: 'Artifact and project files are missing on disk.' });
+        return;
+      }
+      const packaged = await packageProjectZip(projectDir, job.jobId);
+      zipPath = packaged.zipPath;
+      job.artifact = packaged.info;
+      jobStore.save(job);
     }
-    res.download(zipPath, job.artifact.filename);
+
+    res.download(zipPath, path.basename(zipPath));
   });
 
   app.post('/api/jobs/:jobId/github/publish', async (req, res) => {

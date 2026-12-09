@@ -34,6 +34,7 @@ export interface ParsedSceneSummary {
 }
 
 export interface AuditQualityMetrics {
+  dimension?: '2D' | '3D';
   hasArticulatedCharacter: boolean;
   hasParallaxWorld: boolean;
   hasAtmosphereOrShader: boolean;
@@ -79,6 +80,9 @@ export interface GitHubPublishInfo {
   commitSha: string;
   branch: string;
   publishedAt: number;
+  uploadedFiles?: number;
+  includedProjects?: string[];
+  skippedFiles?: string[];
   error?: string;
 }
 

@@ -655,8 +655,8 @@
   "artifact": {
     "filename": "hipergames_hg_mxexuzv5_bfc42c.zip",
     "sizeBytes": 31316,
-    "sha256": "206c2af95c32234dd88948fe6a956c2cc00e609e40682c1598ec5400e744dbbb",
-    "createdAt": 1796749373120
+    "sha256": "94c1fca371ee4af85778f0fa4ea45911540cbe737fa782e255ce87ad3ea009b0",
+    "createdAt": 1796822863401
   },
   "github": null,
   "logs": [
@@ -915,5 +915,5 @@
   ],
   "error": null,
   "createdAt": 1796748827153,
-  "updatedAt": 1796749373122
+  "updatedAt": 1796822863401
 }

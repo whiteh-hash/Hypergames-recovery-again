@@ -1,0 +1,164 @@
+[gd_scene load_steps=18 format=3 uid="uid://bmainscene01"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bplayer001" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bcrystal01" path="res://scenes/crystal.tscn" id="3_crystal"]
+[ext_resource type="PackedScene" uid="uid://bdrone0001" path="res://scenes/drone.tscn" id="4_drone"]
+[ext_resource type="PackedScene" uid="uid://bportal001" path="res://scenes/portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" uid="uid://bhud000001" path="res://scenes/hud.tscn" id="6_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.2, 0.45, 0.75, 1.0)
+sky_horizon_color = Color(0.85, 0.55, 0.35, 1.0)
+ground_bottom_color = Color(0.1, 0.08, 0.15, 1.0)
+ground_horizon_color = Color(0.85, 0.55, 0.35, 1.0)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_energy = 1.0
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.8, 0.6, 0.5, 1.0)
+fog_density = 0.015
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_basalt"]
+albedo_color = Color(0.12, 0.14, 0.2, 1.0)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_island_main"]
+material = SubResource("StandardMaterial3D_basalt")
+top_radius = 8.0
+bottom_radius = 6.0
+height = 4.0
+radial_segments = 6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_island_main"]
+height = 4.0
+radius = 8.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_column"]
+material = SubResource("StandardMaterial3D_basalt")
+top_radius = 2.5
+bottom_radius = 2.0
+height = 3.0
+radial_segments = 6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_column"]
+height = 3.0
+radius = 2.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_goal"]
+material = SubResource("StandardMaterial3D_basalt")
+top_radius = 5.0
+bottom_radius = 4.0
+height = 3.5
+radial_segments = 6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_goal"]
+height = 3.5
+radius = 5.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 15, 0)
+light_color = Color(1.0, 0.88, 0.75, 1.0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="LevelGeometry" type="Node3D" parent="."]
+
+[node name="MainIsland" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/MainIsland"]
+mesh = SubResource("CylinderMesh_island_main")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/MainIsland"]
+shape = SubResource("CylinderShape3D_island_main")
+
+[node name="HexPillar1" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -12)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/HexPillar1"]
+mesh = SubResource("CylinderMesh_column")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/HexPillar1"]
+shape = SubResource("CylinderShape3D_column")
+
+[node name="HexPillar2" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -1, -12)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/HexPillar2"]
+mesh = SubResource("CylinderMesh_column")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/HexPillar2"]
+shape = SubResource("CylinderShape3D_column")
+
+[node name="HexPillar3" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -1, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/HexPillar3"]
+mesh = SubResource("CylinderMesh_column")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/HexPillar3"]
+shape = SubResource("CylinderShape3D_column")
+
+[node name="HexPillar4" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1.5, 4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/HexPillar4"]
+mesh = SubResource("CylinderMesh_column")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/HexPillar4"]
+shape = SubResource("CylinderShape3D_column")
+
+[node name="GoalIsland" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LevelGeometry/GoalIsland"]
+mesh = SubResource("CylinderMesh_goal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelGeometry/GoalIsland"]
+shape = SubResource("CylinderShape3D_goal")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Crystal1" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2, -3)
+
+[node name="Crystal2" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -12)
+
+[node name="Crystal3" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, -12)
+
+[node name="Crystal4" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, -5)
+
+[node name="Crystal5" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.2, 4)
+
+[node name="Drone1" parent="." instance=ExtResource("4_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -6)
+move_distance = 5.0
+
+[node name="Drone2" parent="." instance=ExtResource("4_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, -18)
+move_distance = 6.0
+
+[node name="Portal" parent="." instance=ExtResource("5_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -24)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

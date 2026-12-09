@@ -1,0 +1,124 @@
+[gd_scene load_steps=15 format=3 uid="uid://player_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
+size = Vector3(2.4, 1.0, 3.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hull"]
+albedo_color = Color(0.08, 0.05, 0.15, 1)
+metallic = 0.95
+roughness = 0.15
+
+[sub_resource type="PrismMesh" id="PrismMesh_Hull"]
+size = Vector3(1.8, 0.8, 3.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Canopy"]
+albedo_color = Color(0, 0.95, 1, 1)
+metallic = 0.2
+roughness = 0.1
+emission_enabled = true
+emission = Color(0, 0.85, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_Canopy"]
+radius = 0.45
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wings"]
+albedo_color = Color(1, 0, 0.5, 1)
+metallic = 0.8
+roughness = 0.2
+emission_enabled = true
+emission = Color(1, 0, 0.5, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="PrismMesh" id="PrismMesh_Wing"]
+size = Vector3(1.4, 0.15, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Thruster"]
+albedo_color = Color(0.2, 0.2, 0.25, 1)
+metallic = 0.9
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_Thruster"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_Exhaust"]
+albedo_color = Color(0, 1, 0.9, 1)
+emission_enabled = true
+emission = Color(0, 1, 0.9, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_Exhaust"]
+top_radius = 0.25
+bottom_radius = 0.05
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_Particle"]
+radius = 0.08
+height = 0.16
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_player")
+
+[node name="VisualRig" type="Node3D" parent="."]
+
+[node name="CentralHull" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("Mat_Hull")
+mesh = SubResource("PrismMesh_Hull")
+
+[node name="CockpitCanopy" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0.3, -0.3)
+material_override = SubResource("Mat_Canopy")
+mesh = SubResource("SphereMesh_Canopy")
+
+[node name="LeftVectorWing" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -1.3, 0.1, 0.3)
+material_override = SubResource("Mat_Wings")
+mesh = SubResource("PrismMesh_Wing")
+
+[node name="RightVectorWing" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, 1.3, 0.1, 0.3)
+material_override = SubResource("Mat_Wings")
+mesh = SubResource("PrismMesh_Wing")
+
+[node name="LeftThruster" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.7, 0, 1.2)
+material_override = SubResource("Mat_Thruster")
+mesh = SubResource("CylinderMesh_Thruster")
+
+[node name="RightThruster" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.7, 0, 1.2)
+material_override = SubResource("Mat_Thruster")
+mesh = SubResource("CylinderMesh_Thruster")
+
+[node name="LeftExhaust" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.7, 0, 2.0)
+material_override = SubResource("Mat_Exhaust")
+mesh = SubResource("CylinderMesh_Exhaust")
+
+[node name="RightExhaust" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.7, 0, 2.0)
+material_override = SubResource("Mat_Exhaust")
+mesh = SubResource("CylinderMesh_Exhaust")
+
+[node name="TrailParticles" type="CPUParticles3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+emitting = true
+amount = 24
+lifetime = 0.5
+mesh = SubResource("SphereMesh_Particle")
+direction = Vector3(0, 0, 1)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.8
+scale_amount_max = 1.5

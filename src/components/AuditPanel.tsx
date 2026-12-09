@@ -90,7 +90,9 @@ export function AuditPanel({
             {staticAudit.qualityMetrics && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
                 <div>
-                  <div className="text-slate-500 dark:text-slate-400">Personaje</div>
+                  <div className="text-slate-500 dark:text-slate-400">
+                    {staticAudit.qualityMetrics.dimension === '3D' ? 'Personaje 3D' : 'Personaje'}
+                  </div>
                   <div
                     className={`font-medium mt-0.5 ${
                       staticAudit.qualityMetrics.hasArticulatedCharacter
@@ -98,7 +100,11 @@ export function AuditPanel({
                         : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
-                    {staticAudit.qualityMetrics.hasArticulatedCharacter ? 'Rig articulado' : 'Básico'}
+                    {staticAudit.qualityMetrics.hasArticulatedCharacter
+                      ? staticAudit.qualityMetrics.dimension === '3D'
+                        ? 'Rig 3D articulado'
+                        : 'Rig articulado'
+                      : 'Básico'}
                   </div>
                 </div>
                 <div>
@@ -110,7 +116,11 @@ export function AuditPanel({
                         : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
-                    {staticAudit.qualityMetrics.hasParallaxWorld ? 'Parallax multicapa' : 'Plano'}
+                    {staticAudit.qualityMetrics.hasParallaxWorld
+                      ? staticAudit.qualityMetrics.dimension === '3D'
+                        ? 'Mundo 3D + Sky'
+                        : 'Parallax multicapa'
+                      : 'Plano'}
                   </div>
                 </div>
                 <div>
@@ -122,13 +132,21 @@ export function AuditPanel({
                         : 'text-amber-600 dark:text-amber-400'
                     }`}
                   >
-                    {staticAudit.qualityMetrics.hasAtmosphereOrShader ? 'Shader / Partículas' : 'Sin FX'}
+                    {staticAudit.qualityMetrics.hasAtmosphereOrShader
+                      ? staticAudit.qualityMetrics.dimension === '3D'
+                        ? 'Luces / Shader 3D'
+                        : 'Shader / Partículas'
+                      : 'Sin FX'}
                   </div>
                 </div>
                 <div>
-                  <div className="text-slate-500 dark:text-slate-400">Detalle SVG</div>
+                  <div className="text-slate-500 dark:text-slate-400">
+                    {staticAudit.qualityMetrics.dimension === '3D' ? 'Motor' : 'Detalle SVG'}
+                  </div>
                   <div className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
-                    {staticAudit.qualityMetrics.avgSvgPrimitives} trazos/arch.
+                    {staticAudit.qualityMetrics.dimension === '3D'
+                      ? 'Godot 3D / PBR'
+                      : `${staticAudit.qualityMetrics.avgSvgPrimitives} trazos/arch.`}
                   </div>
                 </div>
               </div>

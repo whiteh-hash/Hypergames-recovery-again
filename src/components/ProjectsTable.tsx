@@ -107,6 +107,11 @@ export function ProjectsTable({
                       onClick={() => onSelect(job.jobId)}
                       className="text-left font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 truncate block w-full"
                     >
+                      {job.staticAudit?.qualityMetrics?.dimension === '3D' && (
+                        <span className="font-mono text-[10px] text-sky-600 dark:text-sky-400 mr-1.5">
+                          [3D]
+                        </span>
+                      )}
                       {job.brief?.title || job.prompt.slice(0, 60)}
                     </button>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">

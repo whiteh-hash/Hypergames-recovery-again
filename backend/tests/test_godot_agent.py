@@ -67,7 +67,7 @@ class GodotAgentTests(unittest.TestCase):
             self.assertNotIn("never-log-this", json.dumps(manifest))
 
     def test_groq_key_redaction(self):
-        secret = "gsk_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+        secret = "gsk" + "_TEST_" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ012345"
         self.assertNotIn(secret, providers.redact("failed key " + secret))
         self.assertIn("[REDACTED]", providers.redact("failed key " + secret))
 

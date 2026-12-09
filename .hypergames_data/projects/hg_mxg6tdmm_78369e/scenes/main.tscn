@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://main_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main_script"]
+[ext_resource type="Shader" path="res://shaders/synthwave_grid.gdshader" id="2_shader"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/energy_core.tscn" id="4_core"]
+[ext_resource type="PackedScene" path="res://scenes/laser_barrier.tscn" id="5_laser"]
+[ext_resource type="PackedScene" path="res://scenes/finish_portal.tscn" id="6_finish"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_synth"]
+sky_top_color = Color(0.1, 0.04, 0.2, 1)
+sky_horizon_color = Color(1, 0, 0.5, 1)
+ground_bottom_color = Color(0.04, 0.01, 0.08, 1)
+ground_horizon_color = Color(0.5, 0, 0.4, 1)
+
+[sub_resource type="Sky" id="Sky_synth"]
+sky_material = SubResource("ProceduralSkyMaterial_synth")
+
+[sub_resource type="Environment" id="Environment_synth"]
+background_mode = 2
+sky = SubResource("Sky_synth")
+ambient_light_color = Color(0.3, 0.05, 0.35, 1)
+ambient_light_energy = 1.2
+fog_enabled = true
+fog_light_color = Color(0.5, 0, 0.4, 1)
+fog_density = 0.003
+glow_enabled = true
+glow_intensity = 1.2
+glow_bloom = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_track"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/base_color = Color(0.04, 0.01, 0.08, 1)
+shader_parameter/grid_color = Color(0, 0.95, 1, 1)
+shader_parameter/grid_scale = 30.0
+shader_parameter/line_thickness = 0.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_Track"]
+size = Vector3(26.0, 1.0, 500.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Track"]
+size = Vector3(26.0, 1.0, 500.0)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_synth")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_color = Color(1, 0.2, 0.7, 1)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="Track" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -230)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track"]
+material_override = SubResource("ShaderMaterial_track")
+mesh = SubResource("BoxMesh_Track")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track"]
+shape = SubResource("BoxShape3D_Track")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 3.2, 7.5)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 75.0
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="EnergyCore1" parent="." instance=ExtResource("4_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.4, -40.0)
+
+[node name="EnergyCore2" parent="." instance=ExtResource("4_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 1.4, -100.0)
+
+[node name="EnergyCore3" parent="." instance=ExtResource("4_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.4, -180.0)
+
+[node name="EnergyCore4" parent="." instance=ExtResource("4_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 1.4, -260.0)
+
+[node name="EnergyCore5" parent="." instance=ExtResource("4_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.4, -330.0)
+
+[node name="LaserBarrier1" parent="." instance=ExtResource("5_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.2, -70.0)
+
+[node name="LaserBarrier2" parent="." instance=ExtResource("5_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.2, -140.0)
+
+[node name="LaserBarrier3" parent="." instance=ExtResource("5_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.2, -220.0)
+
+[node name="LaserBarrier4" parent="." instance=ExtResource("5_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.2, -300.0)
+
+[node name="FinishPortal" parent="." instance=ExtResource("6_finish")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -400.0)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

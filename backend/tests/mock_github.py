@@ -10,7 +10,7 @@ Implementa SOLO las rutas que github.py usa (Git Database API + Actions):
   POST   /repos/{o}/{r}/git/refs | PATCH .../git/refs/heads/main
   POST   /repos/{o}/{r}/actions/workflows/{f}/dispatches
   GET    /repos/{o}/{r}/actions/runs
-Token válido: HIPERGAMES_TEST_GH_TOKEN (por defecto ghp_hgtest1234567890abcdef).
+Token válido: HIPERGAMES_TEST_GH_TOKEN (por defecto prueba-token-1234567890abcdef).
 Acepta UNICAMENTE el token de prueba exacto (no prefijos).
 """
 import base64

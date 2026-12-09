@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://laser_barrier_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/laser_barrier.gd" id="1_laser_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_laser"]
+size = Vector3(8.0, 2.5, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Laser"]
+albedo_color = Color(1, 0, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0, 0.35, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_Laser"]
+size = Vector3(8.0, 2.5, 0.8)
+
+[node name="LaserBarrier" type="Area3D"]
+script = ExtResource("1_laser_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_laser")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("Mat_Laser")
+mesh = SubResource("BoxMesh_Laser")
+
+[node name="LaserLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0, 0.35, 1)
+light_energy = 3.0
+omni_range = 8.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

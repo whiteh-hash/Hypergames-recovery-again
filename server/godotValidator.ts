@@ -383,7 +383,7 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
     const hasAssertion =
       /assert\s*\(|quit\s*\(\s*1\s*\)|push_error\s*\(|FAILED|if\s+not\s+|if\s+!/.test(playtest);
     const hasGameplayCheck =
-      /(position|velocity|move|goal|win|die|lose|score|health|collect|damage|hazard|obstacle|reset|game_over)/i.test(
+      /(position|global_position|transform|velocity|move|goal|win|victory|die|lose|defeat|score|health|hp|collect|crystal|portal|damage|hazard|obstacle|reset|game_over|jump)/i.test(
         playtest
       );
     if (!hasBase || !hasAssertion) {
@@ -471,36 +471,121 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
     .join('\n');
 
   const is3DProject =
-    /\b(Node3D|CharacterBody3D|MeshInstance3D|DirectionalLight3D|Camera3D)\b/.test(allTscnText);
+    /\b(Node3D|CharacterBody3D|RigidBody3D|StaticBody3D|MeshInstance3D|DirectionalLight3D|Camera3D|CSGBox3D|CSGCylinder3D|CSGSphere3D)\b/.test(
+      allTscnText
+    );
 
   let hasArticulatedCharacter = false;
   let hasParallaxWorld = false;
   let hasAtmosphereOrShader = false;
 
   if (is3DProject) {
-    const meshCount = (allTscnText.match(/type="MeshInstance3D"/g) || []).length;
+    const meshNodeCount = (
+      allTscnText.match(/type="(MeshInstance3D|CSGBox3D|CSGCylinder3D|CSGSphere3D|CSGTorus3D)"/g) ||
+      []
+    ).length;
+    const meshSubResCount = (
+      allTscnText.match(
+        /type="(BoxMesh|SphereMesh|CapsuleMesh|CylinderMesh|PlaneMesh|PrismMesh|TorusMesh|ArrayMesh)"/g
+      ) || []
+    ).length;
     const hasLight = /type="(DirectionalLight3D|OmniLight3D|SpotLight3D)"/.test(allTscnText);
-    const hasWorldEnv = /type="WorldEnvironment"/.test(allTscnText);
+    const hasWorldEnv =
+      /type="WorldEnvironment"/.test(allTscnText) ||
+      /type="(Environment|ProceduralSkyMaterial|Sky)"/.test(allTscnText);
     const hasCam3D = /type="Camera3D"/.test(allTscnText);
+    const hasCollider3D =
+      /type="CollisionShape3D"/.test(allTscnText) &&
+      /type="(BoxShape3D|SphereShape3D|CapsuleShape3D|CylinderShape3D|ConcavePolygonShape3D|ConvexPolygonShape3D)"/.test(
+        allTscnText
+      );
+    const hasMaterial3D =
+      /type="(StandardMaterial3D|ORMMaterial3D|ShaderMaterial)"/.test(allTscnText) ||
+      /StandardMaterial3D\.new\s*\(|ShaderMaterial\.new\s*\(/.test(allGdText);
+    const has3DScriptMotion =
+      /(move_and_slide|velocity|rotate|basis|Transform3D|position|VisualRig|AnimationPlayer)/i.test(
+        allGdText
+      );
+    const hasParticles3D =
+      /type="(CPUParticles3D|GPUParticles3D)"/.test(allTscnText) ||
+      /(CPUParticles3D|GPUParticles3D)/.test(allGdText);
 
-    hasArticulatedCharacter = meshCount >= 3 || /type="(AnimationPlayer|Skeleton3D)"/.test(allTscnText);
-    hasParallaxWorld = hasWorldEnv && meshCount >= 4;
-    hasAtmosphereOrShader = hasLight || hasWorldEnv || shaderFiles.length > 0;
+    const char3DScenes = scenes.filter((s) =>
+      s.nodes.some((n) => n.type === 'CharacterBody3D' || n.type === 'RigidBody3D')
+    );
+    const rig3DRich = char3DScenes.some((s) => {
+      const meshes = s.nodes.filter((n) =>
+        ['MeshInstance3D', 'CSGBox3D', 'CSGSphere3D', 'CSGCylinder3D'].includes(n.type)
+      );
+      return meshes.length >= 2 || s.nodes.some((n) => /VisualRig|Skeleton3D|AnimationPlayer/i.test(n.name));
+    });
+
+    hasArticulatedCharacter =
+      (char3DScenes.length === 0 ? meshNodeCount >= 3 : rig3DRich) && has3DScriptMotion;
+    hasParallaxWorld = hasWorldEnv && meshNodeCount >= 4 && meshSubResCount >= 2;
+    hasAtmosphereOrShader =
+      (hasLight && (hasWorldEnv || hasParticles3D)) ||
+      (shaderFiles.length > 0 && sceneAndScriptText.includes('ShaderMaterial'));
 
     if (!hasLight || !hasCam3D) {
       findings.push({
         severity: 'error',
         file: 'scenes/',
         rule: 'world-depth-3d',
-        message: '3D game scenes must include Camera3D and at least one 3D light (DirectionalLight3D/OmniLight3D).',
+        message:
+          '3D game scenes must include Camera3D and at least one 3D light (DirectionalLight3D/OmniLight3D/SpotLight3D).',
       });
     }
-    if (meshCount < 4) {
+    if (!hasWorldEnv) {
+      findings.push({
+        severity: 'error',
+        file: 'scenes/',
+        rule: 'world-environment-3d',
+        message:
+          '3D game scenes must include a WorldEnvironment with Environment/ProceduralSkyMaterial for sky, ambient lighting, and depth.',
+      });
+    }
+    if (meshNodeCount < 4 || meshSubResCount < 2) {
       findings.push({
         severity: 'error',
         file: 'scenes/',
         rule: 'world-terrain-3d',
-        message: `3D project has only ${meshCount} MeshInstance3D nodes; include terrain, articulated hero parts, obstacles, and environmental landmarks.`,
+        message: `3D project needs >= 4 MeshInstance3D nodes and explicit mesh sub-resources (BoxMesh/SphereMesh/CylinderMesh/PlaneMesh); found ${meshNodeCount} nodes and ${meshSubResCount} mesh resources.`,
+      });
+    }
+    if (!hasCollider3D) {
+      findings.push({
+        severity: 'error',
+        file: 'scenes/',
+        rule: 'physics-collider-3d',
+        message:
+          '3D scenes must include CollisionShape3D with concrete 3D shape resources (BoxShape3D/CapsuleShape3D/SphereShape3D/CylinderShape3D).',
+      });
+    }
+    if (!hasMaterial3D) {
+      findings.push({
+        severity: 'error',
+        file: 'scenes/',
+        rule: 'material-3d',
+        message:
+          '3D scenes must style meshes using StandardMaterial3D, ORMMaterial3D, or ShaderMaterial sub-resources.',
+      });
+    }
+    if (char3DScenes.length > 0 && !rig3DRich) {
+      findings.push({
+        severity: 'error',
+        file: char3DScenes[0].path,
+        rule: 'character-rig-3d',
+        message: `${char3DScenes[0].path} uses a single-mesh 3D character. Build an articulated multi-mesh VisualRig (head/torso/limbs or chassis/wings/thrusters).`,
+      });
+    }
+    if (!has3DScriptMotion) {
+      findings.push({
+        severity: 'error',
+        file: 'scripts/',
+        rule: 'gameplay-logic-3d',
+        message:
+          '3D GDScript files must drive movement/rotation/camera/rig animation (move_and_slide, velocity, rotate, or Transform3D).',
       });
     }
   } else if (scenes.length > 0) {
@@ -630,6 +715,7 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
     findings,
     scenes,
     qualityMetrics: {
+      dimension: is3DProject ? '3D' : '2D',
       hasArticulatedCharacter,
       hasParallaxWorld,
       hasAtmosphereOrShader,

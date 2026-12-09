@@ -1,0 +1,162 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhud000001"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(220, 24)
+layout_mode = 2
+value = 100.0
+
+[node name="VSeparator" type="VSeparator" parent="MarginContainer/VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="CrystalsLabel" type="Label" parent="MarginContainer/VBoxContainer/TopBar"]
+layout_mode = 2
+text = "CRISTALES: 0 / 5"
+
+[node name="VictoryPanel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -100.0
+offset_right = 160.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="VictoryPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+text = "¡VICTORIA! PORTAL ACTIVADO"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="VictoryPanel/VBox"]
+layout_mode = 2
+text = "Jugar de nuevo"
+
+[node name="GameOverPanel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -100.0
+offset_right = 160.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="GameOverPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="GameOverPanel/VBox"]
+layout_mode = 2
+text = "MISIÓN FALLIDA"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="GameOverPanel/VBox"]
+layout_mode = 2
+text = "Reintentar"
+
+[node name="TouchControls" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnUp" type="Button" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -170.0
+offset_right = 150.0
+offset_bottom = -110.0
+grow_vertical = 0
+text = "▲"
+
+[node name="BtnDown" type="Button" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = -90.0
+offset_right = 150.0
+offset_bottom = -30.0
+grow_vertical = 0
+text = "▼"
+
+[node name="BtnLeft" type="Button" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -130.0
+offset_right = 90.0
+offset_bottom = -70.0
+grow_vertical = 0
+text = "◄"
+
+[node name="BtnRight" type="Button" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -130.0
+offset_right = 210.0
+offset_bottom = -70.0
+grow_vertical = 0
+text = "►"
+
+[node name="BtnJump" type="Button" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -140.0
+offset_right = -50.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "SALTO"
+
+[connection signal="pressed" from="VictoryPanel/VBox/RestartBtn" to="" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="GameOverPanel/VBox/RestartBtn" to="" method="_on_restart_button_pressed"]

@@ -72,8 +72,7 @@ REGLAS TÉCNICAS Y DE CALIDAD VISUAL:
 - Si se pide joystick móvil, implementa dos zonas/controles táctiles conectados
   a Input actions o a un controlador virtual real; conserva controles teclado
   para pruebas headless.
-- Para 3D, crea escena 3D con cámara, luces, suelo/terreno, personaje/controlador,
-  colisiones y materiales. No conviertas una petición 3D a un juego 2D.
+- Para 3D, crea escena 3D en Node3D con WorldEnvironment (ProceduralSkyMaterial), Camera3D, luces (DirectionalLight3D/OmniLight3D), suelo/terreno StaticBody3D, personaje articulado multi-malla (VisualRig con MeshInstance3D), CollisionShape3D (BoxShape3D/CapsuleShape3D/SphereShape3D), materiales StandardMaterial3D PBR y shader spatial (.gdshader). No conviertas una petición 3D a un juego 2D.
 - Mantén el juego entendible y jugable: cámara, spawn, límites, feedback, victoria
   y derrota según el concepto.
 - Nada de shell scripts, binarios, secretos, claves API, symlinks, rutas absolutas,
@@ -230,6 +229,29 @@ def validate_godot_contract(files: dict[str, str]) -> list[str]:
             errors.append(f"{rel}: personaje SVG demasiado básico ({primitives} formas); usa rig articulado o ilustración detallada.")
         elif is_bg and primitives < 5:
             errors.append(f"{rel}: fondo SVG demasiado plano/cuadrícula ({primitives} formas); añade gradiente de cielo, siluetas y profundidad.")
+
+    # 6. Validación estructural para proyectos 3D reales
+    all_tscn = "\n".join(c for p, c in files.items() if p.endswith(".tscn"))
+    all_gd = "\n".join(c for p, c in files.items() if p.endswith(".gd"))
+    is_3d = bool(re.search(r"\b(Node3D|CharacterBody3D|RigidBody3D|StaticBody3D|MeshInstance3D|DirectionalLight3D|Camera3D|CSGBox3D)\b", all_tscn))
+    if is_3d:
+        mesh_nodes = len(re.findall(r'type="(?:MeshInstance3D|CSGBox3D|CSGCylinder3D|CSGSphere3D|CSGTorus3D)"', all_tscn))
+        mesh_res = len(re.findall(r'type="(?:BoxMesh|SphereMesh|CapsuleMesh|CylinderMesh|PlaneMesh|PrismMesh|TorusMesh|ArrayMesh)"', all_tscn))
+        has_light = bool(re.search(r'type="(?:DirectionalLight3D|OmniLight3D|SpotLight3D)"', all_tscn))
+        has_cam = 'type="Camera3D"' in all_tscn
+        has_env = 'type="WorldEnvironment"' in all_tscn or bool(re.search(r'type="(?:Environment|ProceduralSkyMaterial|Sky)"', all_tscn))
+        has_col3d = 'type="CollisionShape3D"' in all_tscn and bool(re.search(r'type="(?:BoxShape3D|SphereShape3D|CapsuleShape3D|CylinderShape3D)"', all_tscn))
+        has_mat3d = bool(re.search(r'type="(?:StandardMaterial3D|ORMMaterial3D|ShaderMaterial)"', all_tscn)) or "StandardMaterial3D.new(" in all_gd
+        if not has_light or not has_cam:
+            errors.append("Escena 3D incompleta: debe incluir Camera3D y al menos una luz 3D (DirectionalLight3D/OmniLight3D).")
+        if not has_env:
+            errors.append("Escena 3D sin WorldEnvironment/ProceduralSkyMaterial para cielo e iluminación ambiental.")
+        if mesh_nodes < 4 or mesh_res < 2:
+            errors.append(f"Escena 3D insuficiente ({mesh_nodes} nodos MeshInstance3D, {mesh_res} recursos de malla); define terreno, protagonista articulado y entorno.")
+        if not has_col3d:
+            errors.append("Escena 3D sin CollisionShape3D con forma 3D concreta (BoxShape3D/CapsuleShape3D/SphereShape3D).")
+        if not has_mat3d:
+            errors.append("Escena 3D sin materiales PBR (StandardMaterial3D/ShaderMaterial).")
 
     return errors
 
