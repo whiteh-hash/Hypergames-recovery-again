@@ -1,0 +1,6 @@
+{
+  "name": "hyperGames Studio",
+  "description": "Autonomous Godot 4 game authoring, static contract auditing, multi-pass repair, and GitHub publishing control plane.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+[gd_scene load_steps=12 format=3 uid="uid://cmain001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/sky_bg.svg" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/mountain_bg.svg" id="3_mount"]
+[ext_resource type="Texture2D" path="res://assets/platform.svg" id="4_plat"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/relic.tscn" id="6_relic"]
+[ext_resource type="PackedScene" path="res://scenes/drone.tscn" id="7_drone"]
+[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="8_spikes"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="9_portal"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="10_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(256, 64)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="SkySprite" type="Sprite2D" parent="ParallaxBackground/SkyLayer"]
+position = Vector2(640, 360)
+texture = ExtResource("2_sky")
+
+[node name="MountainLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.4, 0.4)
+
+[node name="MountainSprite" type="Sprite2D" parent="ParallaxBackground/MountainLayer"]
+position = Vector2(640, 480)
+texture = ExtResource("3_mount")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(200, 300)
+position_smoothing_enabled = true
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Plat1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(200, 500)
+collision_layer = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Plat1"]
+texture = ExtResource("4_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Plat1"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Plat2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(500, 420)
+collision_layer = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Plat2"]
+texture = ExtResource("4_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Plat2"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Plat3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(850, 480)
+collision_layer = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Plat3"]
+texture = ExtResource("4_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Plat3"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Plat4" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1200, 380)
+collision_layer = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Plat4"]
+texture = ExtResource("4_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Plat4"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Plat5" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1550, 450)
+collision_layer = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Plat5"]
+texture = ExtResource("4_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Plat5"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(120, 430)
+
+[node name="Relics" type="Node2D" parent="."]
+
+[node name="Relic1" parent="Relics" instance=ExtResource("6_relic")]
+position = Vector2(500, 360)
+
+[node name="Relic2" parent="Relics" instance=ExtResource("6_relic")]
+position = Vector2(850, 410)
+
+[node name="Relic3" parent="Relics" instance=ExtResource("6_relic")]
+position = Vector2(1200, 310)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Drone1" parent="Hazards" instance=ExtResource("7_drone")]
+position = Vector2(680, 350)
+
+[node name="Drone2" parent="Hazards" instance=ExtResource("7_drone")]
+position = Vector2(1020, 320)
+
+[node name="Spikes1" parent="Hazards" instance=ExtResource("8_spikes")]
+position = Vector2(850, 436)
+
+[node name="Portal" parent="." instance=ExtResource("9_portal")]
+position = Vector2(1580, 354)

@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3 uid="uid://chud000001"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Evita obstáculos y llega a la meta!"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Tiempo: 0.00s"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Reiniciar (R)"
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -220.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BtnUp" type="Button" parent="TouchControls"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 10.0
+offset_right = 130.0
+offset_bottom = 70.0
+text = "▲"
+
+[node name="BtnDown" type="Button" parent="TouchControls"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 130.0
+offset_right = 130.0
+offset_bottom = 190.0
+text = "▼"
+
+[node name="BtnLeft" type="Button" parent="TouchControls"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 70.0
+offset_right = 70.0
+offset_bottom = 130.0
+text = "◄"
+
+[node name="BtnRight" type="Button" parent="TouchControls"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 70.0
+offset_right = 190.0
+offset_bottom = 130.0
+text = "►"

@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://cplayer001"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/hero_leg.svg" id="2_leg"]
+[ext_resource type="Texture2D" path="res://assets/hero_arm_back.svg" id="3_armb"]
+[ext_resource type="Texture2D" path="res://assets/backpack.svg" id="4_pack"]
+[ext_resource type="Texture2D" path="res://assets/hero_torso.svg" id="5_torso"]
+[ext_resource type="Texture2D" path="res://assets/hero_head.svg" id="6_head"]
+[ext_resource type="Texture2D" path="res://assets/hero_arm.svg" id="7_armf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p"]
+radius = 16.0
+height = 64.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="VisualRig" type="Node2D" parent="."]
+
+[node name="BackLeg" type="Sprite2D" parent="VisualRig"]
+position = Vector2(-6, 12)
+texture = ExtResource("2_leg")
+offset = Vector2(0, 16)
+
+[node name="BackArm" type="Sprite2D" parent="VisualRig"]
+position = Vector2(-12, -12)
+texture = ExtResource("3_armb")
+offset = Vector2(0, 10)
+
+[node name="Backpack" type="Sprite2D" parent="VisualRig"]
+position = Vector2(-14, -8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_pack")
+
+[node name="Torso" type="Sprite2D" parent="VisualRig"]
+position = Vector2(0, -6)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_torso")
+
+[node name="Head" type="Sprite2D" parent="VisualRig"]
+position = Vector2(2, -24)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_head")
+
+[node name="FrontLeg" type="Sprite2D" parent="VisualRig"]
+position = Vector2(6, 12)
+texture = ExtResource("2_leg")
+offset = Vector2(0, 16)
+
+[node name="FrontArm" type="Sprite2D" parent="VisualRig"]
+position = Vector2(6, -10)
+texture = ExtResource("7_armf")
+offset = Vector2(16, 8)
+
+[node name="DustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 30)
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = false
+explosiveness = 0.2
+emission_shape = 1
+emission_sphere_radius = 8.0
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+color = Color(0.87, 0.62, 0.5, 0.6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("CapsuleShape2D_p")

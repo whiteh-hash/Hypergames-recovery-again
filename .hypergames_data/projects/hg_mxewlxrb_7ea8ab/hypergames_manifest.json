@@ -1,0 +1,43 @@
+{
+  "generator": "hypergames-author-engine",
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "title": "Obstacle Dash 2D",
+  "summary": "Un juego 2D de acción y precisión donde el jugador controla un personaje utilizando el teclado o botones táctiles en pantalla para esquivar obstáculos móviles y llegar a la meta. Incluye sistema de estado en HUD, temporizador y reinicio rápido.",
+  "genre": "2D Precision Arcade / Obstacle Course",
+  "features": [
+    "Movimiento fluido en 2D con CharacterBody2D y físicas de Godot 4",
+    "Soporte dual para teclado (WASD / Flechas) y controles táctiles UI en pantalla",
+    "Obstáculos patrullantes dinámicos con colisión de fin de partida",
+    "Zona de meta con detección de victoria y HUD dinámico con tiempo",
+    "Prueba de juego automatizada (tests/playtest.gd) y configuración para exportación Android"
+  ],
+  "controls": {
+    "Moverse Arriba / Abajo / Izquierda / Derecha": "Teclas W, A, S, D / Flechas o Botones Táctiles ▲ ▼ ◄ ►",
+    "Reiniciar Nivel": "Tecla R / Botón Reiniciar en el HUD"
+  },
+  "files": [
+    "README.md",
+    "assets/background.svg",
+    "assets/button.svg",
+    "assets/goal.svg",
+    "assets/obstacle.svg",
+    "assets/player.svg",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/goal.tscn",
+    "scenes/hud.tscn",
+    "scenes/main.tscn",
+    "scenes/obstacle.tscn",
+    "scenes/player.tscn",
+    "scripts/goal.gd",
+    "scripts/hud.gd",
+    "scripts/main.gd",
+    "scripts/obstacle.gd",
+    "scripts/player.gd",
+    "tests/playtest.gd"
+  ],
+  "fileCount": 19,
+  "repairAttempts": 1,
+  "prompt": "Juego 2D simple en Godot 4 donde un personaje se mueve con teclado y botones táctiles, evita obstáculos que hacen perder y llega a una meta final para ganar, con HUD de estado, botón de reiniciar y tests/playtest.gd."
+}

@@ -1,0 +1,11 @@
+# Dependencias del backend hyperGames (paquete histórico importado).
+#
+# En Termux/Android, instalar mediante install_termux.sh: pydantic-core
+# requiere un wheel compatible con Android antes de instalar pydantic.
+# En Linux/CI se pueden instalar directamente con pip.
+fastapi>=0.110
+uvicorn>=0.29
+websockets>=12.0
+pydantic==2.14.0
+requests>=2.31
+httpx>=0.27

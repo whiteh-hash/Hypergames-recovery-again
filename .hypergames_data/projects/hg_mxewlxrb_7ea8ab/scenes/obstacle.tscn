@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cobs000001"]
+
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_obs"]
+[ext_resource type="Texture2D" path="res://assets/obstacle.svg" id="2_osprite"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o1"]
+radius = 24.0
+
+[node name="Obstacle" type="Area2D"]
+script = ExtResource("1_obs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_osprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_o1")

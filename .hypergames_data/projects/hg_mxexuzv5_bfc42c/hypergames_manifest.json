@@ -1,0 +1,140 @@
+{
+  "generator": "hypergames-author-engine",
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "title": "Jungle Ruins Explorer",
+  "summary": "A visually rich 2D platformer starring a humanoid explorer in a twilight jungle ruin. Traverses moss-covered basalt stone platforms, avoids ancient floor spikes and solar guardian drones, collects 3 golden sun-disc relics, and reaches the glowing temple exit portal.",
+  "genre": "2D Action Platformer",
+  "features": [
+    "Articulated humanoid explorer rig with hat, backpack, boots, and focused flashlight cone",
+    "Layered parallax background with golden hour twilight sky, stars, god rays, and distant ruin silhouettes",
+    "Physics-based platforming with coyote time, variable jump height, and footstep dust particles",
+    "Hazard mechanics featuring patrol guardian drones and rusty pressure-plate floor spikes",
+    "3 collectable Golden Sun-Disc Relics required to unlock the ancient glowing exit portal",
+    "Custom canvas shader for dynamic exit portal vortex glowing bloom",
+    "Complete responsive HUD with health hearts, relic counters, restart flow, and touch controls for mobile",
+    "Automated playtest suite verifying rig hierarchy, movement, collision, damage, win condition, and loss condition"
+  ],
+  "controls": {
+    "move_left": "A / Left Arrow / Touch Left",
+    "move_right": "D / Right Arrow / Touch Right",
+    "jump": "Space / W / Up Arrow / Touch Jump",
+    "restart": "R / Restart Button"
+  },
+  "files": [
+    "README.md",
+    "assets/backpack.svg",
+    "assets/drone.svg",
+    "assets/hero_arm.svg",
+    "assets/hero_arm_back.svg",
+    "assets/hero_head.svg",
+    "assets/hero_leg.svg",
+    "assets/hero_torso.svg",
+    "assets/mountain_bg.svg",
+    "assets/platform.svg",
+    "assets/portal.svg",
+    "assets/relic.svg",
+    "assets/sky_bg.svg",
+    "assets/spike.svg",
+    "assets/touch_arrow.svg",
+    "assets/touch_jump.svg",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/drone.tscn",
+    "scenes/hud.tscn",
+    "scenes/main.tscn",
+    "scenes/player.tscn",
+    "scenes/portal.tscn",
+    "scenes/relic.tscn",
+    "scenes/spikes.tscn",
+    "scripts/drone.gd",
+    "scripts/hud.gd",
+    "scripts/main.gd",
+    "scripts/player.gd",
+    "scripts/portal.gd",
+    "scripts/relic.gd",
+    "scripts/spikes.gd",
+    "shaders/portal_glow.gdshader",
+    "tests/playtest.gd"
+  ],
+  "fileCount": 34,
+  "repairAttempts": 2,
+  "prompt": "Juego de plataformas 2D protagonizado por un explorador humano con mochila y linterna que salta entre plataformas de piedra en unas ruinas de selva al atardecer, evita trampas de pinchos y drones guardianes antiguos, recoge 3 reliquias doradas y llega al portal del templo para ganar (o pierde si cae al abismo o pierde toda su vida). Incluye controles de teclado y botones táctiles.",
+  "designBible": {
+    "visualStyle": "Stylized 2D Hand-Painted Jungle Archaeology with warm sunset lighting and glowing ancient glyphs",
+    "palette": [
+      "#2C1A32",
+      "#6B2D5C",
+      "#E05A47",
+      "#F9A03F",
+      "#FEE180",
+      "#2D4A3E",
+      "#152D26",
+      "#FFD700"
+    ],
+    "atmosphere": "Golden hour sunset glow casting deep violet shadows across moss-covered ancient stone structures and humid foliage",
+    "lightingAndShader": "Directional dusk light with warm god rays, dark vignette, dynamic flashlight cone shader, and interactive glyph bloom shader",
+    "protagonist": {
+      "archetype": "Archaeologist Explorer",
+      "isHumanoid": true,
+      "silhouetteDescription": "Rugged expedition hero wearing slouch hat, leather jacket, heavy explorer boots, tactical backpack with rolled sleeping mat, and holding a focused bronze flashlight",
+      "rigParts": [
+        "head_hat",
+        "torso_jacket",
+        "left_arm_flashlight",
+        "right_arm_free",
+        "left_leg_boot",
+        "right_leg_boot",
+        "backpack_gear"
+      ],
+      "animationStates": [
+        "idle_flashlight_sweep",
+        "run_stride_heavy",
+        "jump_ascent",
+        "fall_descent",
+        "hurt_stagger",
+        "relic_victory_pose"
+      ]
+    },
+    "world": {
+      "setting": "Ancient Solitary Jungle Ruins under a vibrant orange and purple sunset twilight",
+      "parallaxLayers": [
+        "Deep dusk sky gradient with golden cloud rim light",
+        "Distant jagged temple spires and canopy silhouettes",
+        "Midground cascading waterfalls and giant banyan tree trunks with hanging vines",
+        "Foreground ruin arches with overgrown moss"
+      ],
+      "playableTerrain": [
+        "Carved Mayan-style basalt stone platforms",
+        "Crumbled stone pillars with mossy caps",
+        "Sunken overgrown moss ledges",
+        "Abyssal chasm bottom with thick fog"
+      ],
+      "environmentalProps": [
+        "Glow-worm vine clusters",
+        "Ancient weathered stone statues",
+        "Glowing solar glyph altars",
+        "Dust mote light shafts"
+      ],
+      "cameraBehavior": "Smooth horizontal tracking with soft vertical lead, platform snap dampening, and camera shake on impact"
+    },
+    "cohesion": {
+      "obstaclesAndEnemies": [
+        "Rusty bronze floor spike traps with pressure plates",
+        "Ancient solar guardian drones hovering on glowing ley-lines shooting energy pulses",
+        "Fumbling pitfall chasms with lethal bottom void"
+      ],
+      "collectiblesAndObjectives": [
+        "3 Golden Sun-Disc Relics glowing with amber aura",
+        "Ancient Temple Gateway Portal requiring 3 relics to activate"
+      ],
+      "thematicRationale": "The protagonist is an intrepid archaeologist exploring a forgotten jungle sanctuary; automated solar drones and stone spike traps protect the sacred golden relics from plunderers."
+    },
+    "gameplay": {
+      "coreLoop": "Traverse platforms while avoiding spikes and drone patrols, retrieve 3 golden relics, and reach the unlocked temple portal.",
+      "winCondition": "Collect all 3 golden sun relics and step into the activated temple portal.",
+      "lossCondition": "Deplete health to 0 from drone attacks or spike traps, or plunge into the bottomless jungle abyss.",
+      "feelAndJuice": "Responsive variable jump height, coyote time, landing dust particles, flashlight beam flickering on damage, audio-visual impact frame hit-stops, and tactile UI overlay."
+    }
+  }
+}

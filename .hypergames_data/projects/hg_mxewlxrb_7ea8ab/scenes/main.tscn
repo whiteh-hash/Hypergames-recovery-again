@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://cmain000001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/background.svg" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/obstacle.tscn" id="4_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="5_goal"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(20, 648)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(9, 5.0625)
+texture = ExtResource("2_bg")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(100, 324)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(100, 324)
+
+[node name="Goal" parent="." instance=ExtResource("5_goal")]
+position = Vector2(1050, 324)
+
+[node name="Obstacle1" parent="." instance=ExtResource("4_obstacle")]
+position = Vector2(350, 200)
+move_distance = 180.0
+move_speed = 2.5
+move_vertical = true
+
+[node name="Obstacle2" parent="." instance=ExtResource("4_obstacle")]
+position = Vector2(550, 440)
+move_distance = 180.0
+move_speed = 3.0
+move_vertical = true
+
+[node name="Obstacle3" parent="." instance=ExtResource("4_obstacle")]
+position = Vector2(750, 200)
+move_distance = 180.0
+move_speed = 2.0
+move_vertical = true
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="Boundaries" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="Boundaries"]
+position = Vector2(576, -10)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="BottomWall" type=

@@ -1,0 +1,919 @@
+{
+  "jobId": "hg_mxexuzv5_bfc42c",
+  "prompt": "Juego de plataformas 2D protagonizado por un explorador humano con mochila y linterna que salta entre plataformas de piedra en unas ruinas de selva al atardecer, evita trampas de pinchos y drones guardianes antiguos, recoge 3 reliquias doradas y llega al portal del templo para ganar (o pierde si cae al abismo o pierde toda su vida). Incluye controles de teclado y botones táctiles.",
+  "parentId": null,
+  "status": "done",
+  "step": "done",
+  "progress": 100,
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "brief": {
+    "generator": "hypergames-author-engine",
+    "providerId": "gemini",
+    "model": "gemini-3.6-flash",
+    "title": "Jungle Ruins Explorer",
+    "summary": "A visually rich 2D platformer starring a humanoid explorer in a twilight jungle ruin. Traverses moss-covered basalt stone platforms, avoids ancient floor spikes and solar guardian drones, collects 3 golden sun-disc relics, and reaches the glowing temple exit portal.",
+    "genre": "2D Action Platformer",
+    "features": [
+      "Articulated humanoid explorer rig with hat, backpack, boots, and focused flashlight cone",
+      "Layered parallax background with golden hour twilight sky, stars, god rays, and distant ruin silhouettes",
+      "Physics-based platforming with coyote time, variable jump height, and footstep dust particles",
+      "Hazard mechanics featuring patrol guardian drones and rusty pressure-plate floor spikes",
+      "3 collectable Golden Sun-Disc Relics required to unlock the ancient glowing exit portal",
+      "Custom canvas shader for dynamic exit portal vortex glowing bloom",
+      "Complete responsive HUD with health hearts, relic counters, restart flow, and touch controls for mobile",
+      "Automated playtest suite verifying rig hierarchy, movement, collision, damage, win condition, and loss condition"
+    ],
+    "controls": {
+      "move_left": "A / Left Arrow / Touch Left",
+      "move_right": "D / Right Arrow / Touch Right",
+      "jump": "Space / W / Up Arrow / Touch Jump",
+      "restart": "R / Restart Button"
+    },
+    "files": [
+      "README.md",
+      "assets/backpack.svg",
+      "assets/drone.svg",
+      "assets/hero_arm.svg",
+      "assets/hero_arm_back.svg",
+      "assets/hero_head.svg",
+      "assets/hero_leg.svg",
+      "assets/hero_torso.svg",
+      "assets/mountain_bg.svg",
+      "assets/platform.svg",
+      "assets/portal.svg",
+      "assets/relic.svg",
+      "assets/sky_bg.svg",
+      "assets/spike.svg",
+      "assets/touch_arrow.svg",
+      "assets/touch_jump.svg",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes/drone.tscn",
+      "scenes/hud.tscn",
+      "scenes/main.tscn",
+      "scenes/player.tscn",
+      "scenes/portal.tscn",
+      "scenes/relic.tscn",
+      "scenes/spikes.tscn",
+      "scripts/drone.gd",
+      "scripts/hud.gd",
+      "scripts/main.gd",
+      "scripts/player.gd",
+      "scripts/portal.gd",
+      "scripts/relic.gd",
+      "scripts/spikes.gd",
+      "shaders/portal_glow.gdshader",
+      "tests/playtest.gd"
+    ],
+    "fileCount": 34,
+    "repairAttempts": 2,
+    "prompt": "Juego de plataformas 2D protagonizado por un explorador humano con mochila y linterna que salta entre plataformas de piedra en unas ruinas de selva al atardecer, evita trampas de pinchos y drones guardianes antiguos, recoge 3 reliquias doradas y llega al portal del templo para ganar (o pierde si cae al abismo o pierde toda su vida). Incluye controles de teclado y botones táctiles.",
+    "designBible": {
+      "visualStyle": "Stylized 2D Hand-Painted Jungle Archaeology with warm sunset lighting and glowing ancient glyphs",
+      "palette": [
+        "#2C1A32",
+        "#6B2D5C",
+        "#E05A47",
+        "#F9A03F",
+        "#FEE180",
+        "#2D4A3E",
+        "#152D26",
+        "#FFD700"
+      ],
+      "atmosphere": "Golden hour sunset glow casting deep violet shadows across moss-covered ancient stone structures and humid foliage",
+      "lightingAndShader": "Directional dusk light with warm god rays, dark vignette, dynamic flashlight cone shader, and interactive glyph bloom shader",
+      "protagonist": {
+        "archetype": "Archaeologist Explorer",
+        "isHumanoid": true,
+        "silhouetteDescription": "Rugged expedition hero wearing slouch hat, leather jacket, heavy explorer boots, tactical backpack with rolled sleeping mat, and holding a focused bronze flashlight",
+        "rigParts": [
+          "head_hat",
+          "torso_jacket",
+          "left_arm_flashlight",
+          "right_arm_free",
+          "left_leg_boot",
+          "right_leg_boot",
+          "backpack_gear"
+        ],
+        "animationStates": [
+          "idle_flashlight_sweep",
+          "run_stride_heavy",
+          "jump_ascent",
+          "fall_descent",
+          "hurt_stagger",
+          "relic_victory_pose"
+        ]
+      },
+      "world": {
+        "setting": "Ancient Solitary Jungle Ruins under a vibrant orange and purple sunset twilight",
+        "parallaxLayers": [
+          "Deep dusk sky gradient with golden cloud rim light",
+          "Distant jagged temple spires and canopy silhouettes",
+          "Midground cascading waterfalls and giant banyan tree trunks with hanging vines",
+          "Foreground ruin arches with overgrown moss"
+        ],
+        "playableTerrain": [
+          "Carved Mayan-style basalt stone platforms",
+          "Crumbled stone pillars with mossy caps",
+          "Sunken overgrown moss ledges",
+          "Abyssal chasm bottom with thick fog"
+        ],
+        "environmentalProps": [
+          "Glow-worm vine clusters",
+          "Ancient weathered stone statues",
+          "Glowing solar glyph altars",
+          "Dust mote light shafts"
+        ],
+        "cameraBehavior": "Smooth horizontal tracking with soft vertical lead, platform snap dampening, and camera shake on impact"
+      },
+      "cohesion": {
+        "obstaclesAndEnemies": [
+          "Rusty bronze floor spike traps with pressure plates",
+          "Ancient solar guardian drones hovering on glowing ley-lines shooting energy pulses",
+          "Fumbling pitfall chasms with lethal bottom void"
+        ],
+        "collectiblesAndObjectives": [
+          "3 Golden Sun-Disc Relics glowing with amber aura",
+          "Ancient Temple Gateway Portal requiring 3 relics to activate"
+        ],
+        "thematicRationale": "The protagonist is an intrepid archaeologist exploring a forgotten jungle sanctuary; automated solar drones and stone spike traps protect the sacred golden relics from plunderers."
+      },
+      "gameplay": {
+        "coreLoop": "Traverse platforms while avoiding spikes and drone patrols, retrieve 3 golden relics, and reach the unlocked temple portal.",
+        "winCondition": "Collect all 3 golden sun relics and step into the activated temple portal.",
+        "lossCondition": "Deplete health to 0 from drone attacks or spike traps, or plunge into the bottomless jungle abyss.",
+        "feelAndJuice": "Responsive variable jump height, coyote time, landing dust particles, flashlight beam flickering on damage, audio-visual impact frame hit-stops, and tactile UI overlay."
+      }
+    }
+  },
+  "staticAudit": {
+    "status": "passed",
+    "checkedAt": 1796749365793,
+    "fileCount": 34,
+    "sceneCount": 7,
+    "scriptCount": 8,
+    "shaderCount": 1,
+    "svgCount": 15,
+    "findings": [],
+    "scenes": [
+      {
+        "path": "scenes/player.tscn",
+        "nodeCount": 11,
+        "externalResources": [
+          "res://scripts/player.gd",
+          "res://assets/hero_leg.svg",
+          "res://assets/hero_arm_back.svg",
+          "res://assets/backpack.svg",
+          "res://assets/hero_torso.svg",
+          "res://assets/hero_head.svg",
+          "res://assets/hero_arm.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Player",
+            "type": "CharacterBody2D",
+            "parent": "<root>",
+            "script": "res://scripts/player.gd"
+          },
+          {
+            "name": "VisualRig",
+            "type": "Node2D",
+            "parent": "."
+          },
+          {
+            "name": "BackLeg",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "BackArm",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Backpack",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Torso",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Head",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "FrontLeg",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "FrontArm",
+            "type": "Sprite2D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "DustParticles",
+            "type": "CPUParticles2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/drone.tscn",
+        "nodeCount": 3,
+        "externalResources": [
+          "res://scripts/drone.gd",
+          "res://assets/drone.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Drone",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/drone.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/relic.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/relic.gd",
+          "res://assets/relic.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Relic",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/relic.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CPUParticles2D",
+            "type": "CPUParticles2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/spikes.tscn",
+        "nodeCount": 3,
+        "externalResources": [
+          "res://scripts/spikes.gd",
+          "res://assets/spike.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Spikes",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/spikes.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/portal.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/portal.gd",
+          "res://assets/portal.svg",
+          "res://shaders/portal_glow.gdshader"
+        ],
+        "nodes": [
+          {
+            "name": "Portal",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/portal.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "Label",
+            "type": "Label",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/hud.tscn",
+        "nodeCount": 18,
+        "externalResources": [
+          "res://scripts/hud.gd",
+          "res://assets/touch_arrow.svg",
+          "res://assets/touch_jump.svg"
+        ],
+        "nodes": [
+          {
+            "name": "HUD",
+            "type": "CanvasLayer",
+            "parent": "<root>",
+            "script": "res://scripts/hud.gd"
+          },
+          {
+            "name": "Control",
+            "type": "Control",
+            "parent": "."
+          },
+          {
+            "name": "MarginContainer",
+            "type": "MarginContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "Control/MarginContainer"
+          },
+          {
+            "name": "HeartsLabel",
+            "type": "Label",
+            "parent": "Control/MarginContainer/VBox"
+          },
+          {
+            "name": "RelicsLabel",
+            "type": "Label",
+            "parent": "Control/MarginContainer/VBox"
+          },
+          {
+            "name": "TouchControls",
+            "type": "Control",
+            "parent": "Control"
+          },
+          {
+            "name": "BtnLeft",
+            "type": "TouchScreenButton",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "BtnRight",
+            "type": "TouchScreenButton",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "BtnJump",
+            "type": "TouchScreenButton",
+            "parent": "Control/TouchControls"
+          },
+          {
+            "name": "GameOverPanel",
+            "type": "PanelContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "Control/GameOverPanel"
+          },
+          {
+            "name": "Title",
+            "type": "Label",
+            "parent": "Control/GameOverPanel/VBox"
+          },
+          {
+            "name": "RestartBtn",
+            "type": "Button",
+            "parent": "Control/GameOverPanel/VBox"
+          },
+          {
+            "name": "VictoryPanel",
+            "type": "PanelContainer",
+            "parent": "Control"
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "Control/VictoryPanel"
+          },
+          {
+            "name": "Title",
+            "type": "Label",
+            "parent": "Control/VictoryPanel/VBox"
+          },
+          {
+            "name": "WinRestartBtn",
+            "type": "Button",
+            "parent": "Control/VictoryPanel/VBox"
+          }
+        ]
+      },
+      {
+        "path": "scenes/main.tscn",
+        "nodeCount": 34,
+        "externalResources": [
+          "res://scripts/main.gd",
+          "res://assets/sky_bg.svg",
+          "res://assets/mountain_bg.svg",
+          "res://assets/platform.svg",
+          "res://scenes/player.tscn",
+          "res://scenes/relic.tscn",
+          "res://scenes/drone.tscn",
+          "res://scenes/spikes.tscn",
+          "res://scenes/portal.tscn",
+          "res://scenes/hud.tscn"
+        ],
+        "nodes": [
+          {
+            "name": "Main",
+            "type": "Node2D",
+            "parent": "<root>",
+            "script": "res://scripts/main.gd"
+          },
+          {
+            "name": "ParallaxBackground",
+            "type": "ParallaxBackground",
+            "parent": "."
+          },
+          {
+            "name": "SkyLayer",
+            "type": "ParallaxLayer",
+            "parent": "ParallaxBackground"
+          },
+          {
+            "name": "SkySprite",
+            "type": "Sprite2D",
+            "parent": "ParallaxBackground/SkyLayer"
+          },
+          {
+            "name": "MountainLayer",
+            "type": "ParallaxLayer",
+            "parent": "ParallaxBackground"
+          },
+          {
+            "name": "MountainSprite",
+            "type": "Sprite2D",
+            "parent": "ParallaxBackground/MountainLayer"
+          },
+          {
+            "name": "Camera2D",
+            "type": "Camera2D",
+            "parent": "."
+          },
+          {
+            "name": "HUD",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Platforms",
+            "type": "Node2D",
+            "parent": "."
+          },
+          {
+            "name": "Plat1",
+            "type": "StaticBody2D",
+            "parent": "Platforms"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "Platforms/Plat1"
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "Platforms/Plat1"
+          },
+          {
+            "name": "Plat2",
+            "type": "StaticBody2D",
+            "parent": "Platforms"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "Platforms/Plat2"
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "Platforms/Plat2"
+          },
+          {
+            "name": "Plat3",
+            "type": "StaticBody2D",
+            "parent": "Platforms"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "Platforms/Plat3"
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "Platforms/Plat3"
+          },
+          {
+            "name": "Plat4",
+            "type": "StaticBody2D",
+            "parent": "Platforms"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "Platforms/Plat4"
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "Platforms/Plat4"
+          },
+          {
+            "name": "Plat5",
+            "type": "StaticBody2D",
+            "parent": "Platforms"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "Platforms/Plat5"
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "Platforms/Plat5"
+          },
+          {
+            "name": "Player",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relics",
+            "type": "Node2D",
+            "parent": "."
+          },
+          {
+            "name": "Relic1",
+            "type": "Instance",
+            "parent": "Relics"
+          },
+          {
+            "name": "Relic2",
+            "type": "Instance",
+            "parent": "Relics"
+          },
+          {
+            "name": "Relic3",
+            "type": "Instance",
+            "parent": "Relics"
+          },
+          {
+            "name": "Hazards",
+            "type": "Node2D",
+            "parent": "."
+          },
+          {
+            "name": "Drone1",
+            "type": "Instance",
+            "parent": "Hazards"
+          },
+          {
+            "name": "Drone2",
+            "type": "Instance",
+            "parent": "Hazards"
+          },
+          {
+            "name": "Spikes1",
+            "type": "Instance",
+            "parent": "Hazards"
+          },
+          {
+            "name": "Portal",
+            "type": "Instance",
+            "parent": "."
+          }
+        ]
+      }
+    ],
+    "qualityMetrics": {
+      "hasArticulatedCharacter": true,
+      "hasParallaxWorld": true,
+      "hasAtmosphereOrShader": true,
+      "avgSvgPrimitives": 5.6
+    }
+  },
+  "godotVerification": {
+    "status": "ok",
+    "stage": "complete",
+    "godotPath": "/app/applet/.hypergames_data/bin/godot",
+    "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+    "detail": "Godot import, smoke test, and playtest driver passed.",
+    "errors": [],
+    "warnings": [],
+    "playtestStatus": "passed"
+  },
+  "artifact": {
+    "filename": "hipergames_hg_mxexuzv5_bfc42c.zip",
+    "sizeBytes": 31316,
+    "sha256": "206c2af95c32234dd88948fe6a956c2cc00e609e40682c1598ec5400e744dbbb",
+    "createdAt": 1796749373120
+  },
+  "github": null,
+  "logs": [
+    {
+      "timestamp": "16:53:47",
+      "level": "info",
+      "stage": "planning",
+      "message": "Probing runtime environment and Godot ClassDB..."
+    },
+    {
+      "timestamp": "16:53:47",
+      "level": "info",
+      "stage": "planning",
+      "message": "Live Godot ClassDB probed (4.7.2-stable (official)): 900 classes."
+    },
+    {
+      "timestamp": "16:53:47",
+      "level": "info",
+      "stage": "planning",
+      "message": "Designing visual identity, articulated character rig, and layered world architecture..."
+    },
+    {
+      "timestamp": "16:54:32",
+      "level": "warn",
+      "stage": "planning",
+      "message": "gemini-3.6-flash transient failure (This operation was aborted). Retrying in 2.5s (attempt 2/2)..."
+    },
+    {
+      "timestamp": "16:54:44",
+      "level": "info",
+      "stage": "planning",
+      "message": "Art Bible ready (Stylized 2D Hand-Painted Jungle Archaeology with warm sunset lighting and glowing ancient glyphs): hero=Archaeologist Explorer [head_hat, torso_jacket, left_arm_flashlight, right_arm_free, left_leg_boot, right_leg_boot, backpack_gear], world=\"Ancient Solitary Jungle Ruins under a vibrant orange and purple sunset twilight\"."
+    },
+    {
+      "timestamp": "16:54:44",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Authoring complete Godot 4 project with gemini/gemini-3.6-flash..."
+    },
+    {
+      "timestamp": "16:55:29",
+      "level": "warn",
+      "stage": "authoring",
+      "message": "gemini-3.6-flash transient failure (This operation was aborted). Retrying in 2.4s (attempt 2/2)..."
+    },
+    {
+      "timestamp": "16:56:03",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "16:56:16",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "16:56:32",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "16:56:45",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "16:56:57",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.1 KB received..."
+    },
+    {
+      "timestamp": "16:57:09",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.1 KB received..."
+    },
+    {
+      "timestamp": "16:57:19",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 40.0 KB received..."
+    },
+    {
+      "timestamp": "16:57:26",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract & quality audit found 2 defect(s). Running autonomous repair pass 1/2..."
+    },
+    {
+      "timestamp": "16:57:26",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [export_presets.cfg] (android-arm64) export_presets.cfg must enable arch/arm64-v8a=true."
+    },
+    {
+      "timestamp": "16:57:26",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [assets/sky_bg.svg] (svg-visual-craftsmanship) assets/sky_bg.svg is an overly minimal flat/grid background (3 shapes). Author layered sky gradients, horizon silhouettes, and environmental depth."
+    },
+    {
+      "timestamp": "16:57:50",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "16:58:00",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.1 KB received..."
+    },
+    {
+      "timestamp": "16:58:10",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "16:58:21",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "16:58:29",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "16:58:37",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.1 KB received..."
+    },
+    {
+      "timestamp": "16:58:44",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 40.0 KB received..."
+    },
+    {
+      "timestamp": "16:58:51",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Static Godot 4 audit passed: 7 scene(s), 8 script(s), 1 shader(s), 15 SVG asset(s) | rig=ok, parallax=ok, fx=ok, svgAvg=5.6."
+    },
+    {
+      "timestamp": "16:58:51",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.7.2.stable.official.ed1daf0bf)..."
+    },
+    {
+      "timestamp": "16:58:57",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Running Godot headless smoke test (60 frames)..."
+    },
+    {
+      "timestamp": "16:58:58",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Executing real Godot playtest driver (res://tests/playtest.gd)..."
+    },
+    {
+      "timestamp": "17:00:58",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Godot engine reported 2 runtime error(s) in stage 'playtest'. Running live engine repair pass 1/2..."
+    },
+    {
+      "timestamp": "17:01:23",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "gemini-3.6-flash transient failure (HTTP 503 (Service Unavailable): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n). Retrying in 2.4s (attempt 2/2)..."
+    },
+    {
+      "timestamp": "17:01:45",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "17:01:54",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:03",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:12",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:21",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:30",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:38",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 40.0 KB received..."
+    },
+    {
+      "timestamp": "17:02:45",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.7.2.stable.official.ed1daf0bf)..."
+    },
+    {
+      "timestamp": "17:02:51",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running Godot headless smoke test (60 frames)..."
+    },
+    {
+      "timestamp": "17:02:52",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Executing real Godot playtest driver (res://tests/playtest.gd)..."
+    },
+    {
+      "timestamp": "17:02:52",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Godot verification ok: Godot import, smoke test, and playtest driver passed."
+    },
+    {
+      "timestamp": "17:02:53",
+      "level": "success",
+      "stage": "packaging",
+      "message": "Packaged hipergames_hg_mxexuzv5_bfc42c.zip (31 KB, sha256 206c2af95c32...)."
+    }
+  ],
+  "error": null,
+  "createdAt": 1796748827153,
+  "updatedAt": 1796749373122
+}

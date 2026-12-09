@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://crelic001"]
+
+[ext_resource type="Script" path="res://scripts/relic.gd" id="1_relic"]
+[ext_resource type="Texture2D" path="res://assets/relic.svg" id="2_relicsvg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r"]
+radius = 24.0
+
+[node name="Relic" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_relic")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_relicsvg")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 8
+lifetime = 0.8
+emission_shape = 1
+emission_sphere_radius = 16.0
+gravity = Vector2(0, -30)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.85, 0.3, 0.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_r")

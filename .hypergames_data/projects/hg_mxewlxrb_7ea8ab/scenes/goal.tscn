@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgoal00001"]
+
+[ext_resource type="Script" path="res://scripts/goal.gd" id="1_goal"]
+[ext_resource type="Texture2D" path="res://assets/goal.svg" id="2_gsprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g1"]
+size = Vector2(48, 56)
+
+[node name="Goal" type="Area2D"]
+script = ExtResource("1_goal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_gsprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_g1")

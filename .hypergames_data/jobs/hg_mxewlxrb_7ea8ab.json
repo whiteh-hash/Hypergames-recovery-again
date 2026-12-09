@@ -1,0 +1,476 @@
+{
+  "jobId": "hg_mxewlxrb_7ea8ab",
+  "prompt": "Juego 2D simple en Godot 4 donde un personaje se mueve con teclado y botones táctiles, evita obstáculos que hacen perder y llega a una meta final para ganar, con HUD de estado, botón de reiniciar y tests/playtest.gd.",
+  "parentId": null,
+  "status": "done",
+  "step": "done",
+  "progress": 100,
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "brief": {
+    "generator": "hypergames-author-engine",
+    "providerId": "gemini",
+    "model": "gemini-3.6-flash",
+    "title": "Obstacle Dash 2D",
+    "summary": "Un juego 2D de acción y precisión donde el jugador controla un personaje utilizando el teclado o botones táctiles en pantalla para esquivar obstáculos móviles y llegar a la meta. Incluye sistema de estado en HUD, temporizador y reinicio rápido.",
+    "genre": "2D Precision Arcade / Obstacle Course",
+    "features": [
+      "Movimiento fluido en 2D con CharacterBody2D y físicas de Godot 4",
+      "Soporte dual para teclado (WASD / Flechas) y controles táctiles UI en pantalla",
+      "Obstáculos patrullantes dinámicos con colisión de fin de partida",
+      "Zona de meta con detección de victoria y HUD dinámico con tiempo",
+      "Prueba de juego automatizada (tests/playtest.gd) y configuración para exportación Android"
+    ],
+    "controls": {
+      "Moverse Arriba / Abajo / Izquierda / Derecha": "Teclas W, A, S, D / Flechas o Botones Táctiles ▲ ▼ ◄ ►",
+      "Reiniciar Nivel": "Tecla R / Botón Reiniciar en el HUD"
+    },
+    "files": [
+      "README.md",
+      "assets/background.svg",
+      "assets/background.svg.import",
+      "assets/button.svg",
+      "assets/button.svg.import",
+      "assets/goal.svg",
+      "assets/goal.svg.import",
+      "assets/obstacle.svg",
+      "assets/obstacle.svg.import",
+      "assets/player.svg",
+      "assets/player.svg.import",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes/goal.tscn",
+      "scenes/hud.tscn",
+      "scenes/main.tscn",
+      "scenes/obstacle.tscn",
+      "scenes/player.tscn",
+      "scripts/goal.gd",
+      "scripts/hud.gd",
+      "scripts/main.gd",
+      "scripts/obstacle.gd",
+      "scripts/player.gd",
+      "tests/playtest.gd"
+    ],
+    "fileCount": 24,
+    "repairAttempts": 2,
+    "prompt": "Juego 2D simple en Godot 4 donde un personaje se mueve con teclado y botones táctiles, evita obstáculos que hacen perder y llega a una meta final para ganar, con HUD de estado, botón de reiniciar y tests/playtest.gd."
+  },
+  "staticAudit": {
+    "status": "passed",
+    "checkedAt": 1796746973766,
+    "fileCount": 24,
+    "sceneCount": 5,
+    "scriptCount": 6,
+    "shaderCount": 0,
+    "svgCount": 5,
+    "findings": [],
+    "scenes": [
+      {
+        "path": "scenes/player.tscn",
+        "nodeCount": 3,
+        "externalResources": [
+          "res://scripts/player.gd",
+          "res://assets/player.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Player",
+            "type": "CharacterBody2D",
+            "parent": "<root>",
+            "script": "res://scripts/player.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/obstacle.tscn",
+        "nodeCount": 3,
+        "externalResources": [
+          "res://scripts/obstacle.gd",
+          "res://assets/obstacle.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Obstacle",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/obstacle.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/goal.tscn",
+        "nodeCount": 3,
+        "externalResources": [
+          "res://scripts/goal.gd",
+          "res://assets/goal.svg"
+        ],
+        "nodes": [
+          {
+            "name": "Goal",
+            "type": "Area2D",
+            "parent": "<root>",
+            "script": "res://scripts/goal.gd"
+          },
+          {
+            "name": "Sprite2D",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "CollisionShape2D",
+            "type": "CollisionShape2D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/hud.tscn",
+        "nodeCount": 11,
+        "externalResources": [
+          "res://scripts/hud.gd"
+        ],
+        "nodes": [
+          {
+            "name": "HUD",
+            "type": "CanvasLayer",
+            "parent": "<root>",
+            "script": "res://scripts/hud.gd"
+          },
+          {
+            "name": "MarginContainer",
+            "type": "MarginContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBoxContainer",
+            "type": "VBoxContainer",
+            "parent": "MarginContainer"
+          },
+          {
+            "name": "StatusLabel",
+            "type": "Label",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "TimerLabel",
+            "type": "Label",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "RestartButton",
+            "type": "Button",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "TouchControls",
+            "type": "Control",
+            "parent": "."
+          },
+          {
+            "name": "BtnUp",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnDown",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnLeft",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnRight",
+            "type": "Button",
+            "parent": "TouchControls"
+          }
+        ]
+      },
+      {
+        "path": "scenes/main.tscn",
+        "nodeCount": 14,
+        "externalResources": [
+          "res://scripts/main.gd",
+          "res://assets/background.svg",
+          "res://scenes/player.tscn",
+          "res://scenes/obstacle.tscn",
+          "res://scenes/goal.tscn",
+          "res://scenes/hud.tscn"
+        ],
+        "nodes": [
+          {
+            "name": "Main",
+            "type": "Node2D",
+            "parent": "<root>",
+            "script": "res://scripts/main.gd"
+          },
+          {
+            "name": "Background",
+            "type": "Sprite2D",
+            "parent": "."
+          },
+          {
+            "name": "SpawnPoint",
+            "type": "Marker2D",
+            "parent": "."
+          },
+          {
+            "name": "Player",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Goal",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Obstacle1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Obstacle2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Obstacle3",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "HUD",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Boundaries",
+            "type": "StaticBody2D",
+            "parent": "."
+          },
+          {
+            "name": "TopWall",
+            "type": "CollisionShape2D",
+            "parent": "Boundaries"
+          },
+          {
+            "name": "BottomWall",
+            "type": "CollisionShape2D",
+            "parent": "Boundaries"
+          },
+          {
+            "name": "LeftWall",
+            "type": "CollisionShape2D",
+            "parent": "Boundaries"
+          },
+          {
+            "name": "RightWall",
+            "type": "CollisionShape2D",
+            "parent": "Boundaries"
+          }
+        ]
+      }
+    ]
+  },
+  "godotVerification": {
+    "status": "ok",
+    "stage": "complete",
+    "godotPath": "/app/applet/.hypergames_data/bin/godot",
+    "godotVersion": "4.7.2.stable.official.ed1daf0bf",
+    "detail": "Godot import, smoke test, and playtest driver passed.",
+    "errors": [],
+    "warnings": [],
+    "playtestStatus": "passed"
+  },
+  "artifact": {
+    "filename": "hipergames_hg_mxewlxrb_7ea8ab.zip",
+    "sizeBytes": 13904,
+    "sha256": "a0850980f5bc50726f8620c0d428f16b99d892383ad36e635fe3c96a88cc8f78",
+    "createdAt": 1796746980662
+  },
+  "github": null,
+  "logs": [
+    {
+      "timestamp": "16:18:44",
+      "level": "info",
+      "stage": "planning",
+      "message": "Probing runtime environment and Godot ClassDB..."
+    },
+    {
+      "timestamp": "16:18:45",
+      "level": "info",
+      "stage": "planning",
+      "message": "Live Godot ClassDB probed (4.7.2-stable (official)): 900 classes."
+    },
+    {
+      "timestamp": "16:18:45",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Authoring complete Godot 4 project with gemini/gemini-3.6-flash..."
+    },
+    {
+      "timestamp": "16:19:30",
+      "level": "warn",
+      "stage": "authoring",
+      "message": "gemini-3.6-flash transient failure (This operation was aborted). Retrying in 2.4s (attempt 2/2)..."
+    },
+    {
+      "timestamp": "16:20:22",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "16:20:33",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "16:20:41",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract audit found 4 defect(s). Running autonomous repair pass 1/2..."
+    },
+    {
+      "timestamp": "16:20:41",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [README.md] (required-file) Missing required project file: README.md"
+    },
+    {
+      "timestamp": "16:20:41",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [export_presets.cfg] (required-file) Missing required project file: export_presets.cfg"
+    },
+    {
+      "timestamp": "16:20:41",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [tests/playtest.gd] (required-file) Missing required project file: tests/playtest.gd"
+    },
+    {
+      "timestamp": "16:20:41",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [project.godot] (main-scene-exists) Declared main scene res://scenes/main.tscn is missing from the manifest."
+    },
+    {
+      "timestamp": "16:21:09",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "16:21:20",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "16:21:29",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "16:21:37",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Static Godot 4 audit passed: 5 scene(s), 6 script(s), 0 shader(s), 5 SVG asset(s)."
+    },
+    {
+      "timestamp": "16:21:37",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.7.2.stable.official.ed1daf0bf)..."
+    },
+    {
+      "timestamp": "16:21:44",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Godot engine reported 2 runtime error(s) in stage 'import'. Running live engine repair pass 1/2..."
+    },
+    {
+      "timestamp": "16:22:25",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "16:22:32",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "16:22:40",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "16:22:47",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "16:22:53",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.7.2.stable.official.ed1daf0bf)..."
+    },
+    {
+      "timestamp": "16:22:59",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running Godot headless smoke test (60 frames)..."
+    },
+    {
+      "timestamp": "16:23:00",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Executing real Godot playtest driver (res://tests/playtest.gd)..."
+    },
+    {
+      "timestamp": "16:23:00",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Godot verification ok: Godot import, smoke test, and playtest driver passed."
+    },
+    {
+      "timestamp": "16:23:00",
+      "level": "success",
+      "stage": "packaging",
+      "message": "Packaged hipergames_hg_mxewlxrb_7ea8ab.zip (14 KB, sha256 a0850980f5bc...)."
+    }
+  ],
+  "error": null,
+  "createdAt": 1796746724903,
+  "updatedAt": 1796746980662
+}
