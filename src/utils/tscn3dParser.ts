@@ -33,11 +33,14 @@ export interface ParsedColliderDef {
   height?: number;
 }
 
+export type GameplayRole = 'player' | 'solid' | 'collectible' | 'hazard' | 'goal' | 'none';
+
 export interface Parsed3DNode {
   id: string;
   name: string;
   godotType: string;
   scenePath: string;
+  role: GameplayRole;
   transformMatrix: number[] | null;
   position: Vec3;
   rotation: Vec3;
@@ -64,6 +67,7 @@ export interface Parsed3DWorld {
   skyHorizonColor: RgbaColor;
   groundColor: RgbaColor;
   ambientColor: RgbaColor;
+  fogDensity: number;
   meshCount: number;
   lightCount: number;
   colliderCount: number;
@@ -210,6 +214,69 @@ export function get3DScenePaths(files: Record<string, string>): string[] {
   return paths;
 }
 
+const NON_3D_ROLE_TYPES = new Set([
+  'CanvasLayer',
+  'Control',
+  'Label',
+  'Button',
+  'Panel',
+  'PanelContainer',
+  'MarginContainer',
+  'HBoxContainer',
+  'VBoxContainer',
+  'GridContainer',
+  'CenterContainer',
+  'TextureRect',
+  'ColorRect',
+  'ProgressBar',
+  'TouchScreenButton',
+  'Timer',
+  'AnimationPlayer',
+  'AudioStreamPlayer',
+  'AudioStreamPlayer3D',
+  'WorldEnvironment',
+  'DirectionalLight3D',
+  'OmniLight3D',
+  'SpotLight3D',
+  'Camera3D',
+  'CollisionShape3D',
+]);
+
+function inferGameplayRole(
+  name: string,
+  godotType: string,
+  scenePath: string,
+  groupsStr?: string
+): GameplayRole {
+  if (NON_3D_ROLE_TYPES.has(godotType) || /(?:^|\/)(hud|ui|menu)\.tscn$/i.test(scenePath)) {
+    return 'none';
+  }
+  if (godotType === 'StaticBody3D') {
+    return 'solid';
+  }
+  const txt = `${name} ${scenePath} ${groupsStr || ''}`.toLowerCase();
+  if (/(portal|finish|goal|beacon|exit|shrine|sanctuary|\bmeta\b|\barch\b)/.test(txt)) {
+    return 'goal';
+  }
+  if (
+    /(golem|drone|enemy|slime|skeleton|\bbat\b|spider|phantom|monster|patrol|warden|brute|laser|hazard|trap|spike|turret|sentinel|barrier|guardian|obstacle)/.test(
+      txt
+    )
+  ) {
+    return 'hazard';
+  }
+  if (/(crystal|coin|gem|core|orb|pickup|(?:\b|_)star\d*|artifact|relic|collectible|wood|log|timber)/.test(txt)) {
+    return 'collectible';
+  }
+  if (
+    godotType === 'CharacterBody3D' ||
+    /(player|hero|explorer|runner|speeder|knight)/.test(txt)
+  ) {
+    return 'player';
+  }
+  return 'none';
+}
+
 function buildSceneTree(
   scenePath: string,
   files: Record<string, string>,
@@ -219,6 +286,7 @@ function buildSceneTree(
     skyHorizon: RgbaColor;
     ground: RgbaColor;
     ambient: RgbaColor;
+    fogDensity: number;
   }
 ): Parsed3DNode | null {
   const content = files[scenePath];
@@ -365,6 +433,9 @@ function buildSceneTree(
         if (sec.props.ambient_light_color) {
           envOut.ambient = parseColor(sec.props.ambient_light_color, envOut.ambient);
         }
+        if (sec.props.fog_density) {
+          envOut.fogDensity = parseFloatVal(sec.props.fog_density, envOut.fogDensity);
+        }
       }
     }
   }
@@ -402,6 +473,12 @@ function buildSceneTree(
 
     if (builtNode) {
       builtNode.name = name;
+      builtNode.role = inferGameplayRole(
+        name,
+        builtNode.godotType,
+        builtNode.scenePath,
+        sec.attrs.groups
+      );
       builtNode.transformMatrix = txMatrix ?? builtNode.transformMatrix;
       if (!txMatrix) {
         if (sec.props.position) builtNode.position = pos;
@@ -439,7 +516,11 @@ function buildSceneTree(
         if (meshId && meshes.has(meshId)) {
           meshDef = meshes.get(meshId);
         } else if (godotType === 'MeshInstance3D') {
-          meshDef = { id: `fallback_${counter}`, kind: 'box', size: [1, 1, 1] };
+          if (/terrain|ground|landscape|valley|frontier/i.test(name)) {
+            meshDef = { id: `fallback_terrain_${counter}`, kind: 'plane', size: [70, 0.2, 70] };
+          } else if (/river|water|stream/i.test(name)) {
+            meshDef = { id: `fallback_water_${counter}`, kind: 'plane', size: [10, 0.1, 70] };
+          }
         }
       }
 
@@ -477,6 +558,7 @@ function buildSceneTree(
         name,
         godotType,
         scenePath,
+        role: inferGameplayRole(name, godotType, scenePath, sec.attrs.groups),
         transformMatrix: txMatrix,
         position: pos,
         rotation: rotRad,
@@ -518,10 +600,11 @@ export function parseGodot3DWorld(
       : availableScenes[0];
 
   const envOut = {
-    skyTop: [0.14, 0.28, 0.48, 1] as RgbaColor,
-    skyHorizon: [0.46, 0.62, 0.78, 1] as RgbaColor,
-    ground: [0.1, 0.13, 0.19, 1] as RgbaColor,
-    ambient: [0.22, 0.28, 0.36, 1] as RgbaColor,
+    skyTop: [0.16, 0.36, 0.68, 1] as RgbaColor,
+    skyHorizon: [0.58, 0.76, 0.92, 1] as RgbaColor,
+    ground: [0.12, 0.16, 0.22, 1] as RgbaColor,
+    ambient: [0.3, 0.38, 0.46, 1] as RgbaColor,
+    fogDensity: 0.002,
   };
 
   const root = buildSceneTree(scenePath, files, 0, envOut);
@@ -549,6 +632,7 @@ export function parseGodot3DWorld(
     skyHorizonColor: envOut.skyHorizon,
     groundColor: envOut.ground,
     ambientColor: envOut.ambient,
+    fogDensity: envOut.fogDensity,
     meshCount,
     lightCount,
     colliderCount,

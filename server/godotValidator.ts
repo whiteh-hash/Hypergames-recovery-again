@@ -210,6 +210,14 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
         message: 'export_presets.cfg must declare gradle_build/use_gradle_build.',
       });
     }
+    if (!preset.includes('[preset.0.options]')) {
+      findings.push({
+        severity: 'error',
+        file: 'export_presets.cfg',
+        rule: 'android-preset-options',
+        message: 'export_presets.cfg must declare [preset.0.options] section for Godot 4 --import.',
+      });
+    }
     if (!preset.includes('include_filter=') || !preset.includes('exclude_filter=')) {
       findings.push({
         severity: 'error',
@@ -402,6 +410,20 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
         message:
           'tests/playtest.gd must simulate and assert real gameplay state (player movement, hazard/damage, objective/win, or score progression).',
       });
+    } else if (
+      /extends\s+SceneTree\b/.test(playtest) &&
+      /func\s+_process\s*\([^)]*\)\s*(?:->\s*bool)?\s*:[\s\S]*\n[ \t]*return\s+true\b/.test(
+        playtest
+      ) &&
+      /\b(frames|frame_count|frames_run|step|tick)\b/i.test(playtest)
+    ) {
+      findings.push({
+        severity: 'error',
+        file: 'tests/playtest.gd',
+        rule: 'playtest-process-quit-frame1',
+        message:
+          'In Godot 4 SceneTree._process(delta), returning true immediately quits on frame 1! Return false to continue multi-frame execution, and call quit(0) or quit(1) when finished.',
+      });
     }
   }
 
@@ -484,26 +506,34 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
       allTscnText.match(/type="(MeshInstance3D|CSGBox3D|CSGCylinder3D|CSGSphere3D|CSGTorus3D)"/g) ||
       []
     ).length;
-    const meshSubResCount = (
-      allTscnText.match(
-        /type="(BoxMesh|SphereMesh|CapsuleMesh|CylinderMesh|PlaneMesh|PrismMesh|TorusMesh|ArrayMesh)"/g
-      ) || []
-    ).length;
-    const hasLight = /type="(DirectionalLight3D|OmniLight3D|SpotLight3D)"/.test(allTscnText);
+    const proceduralMeshInGd =
+      (allGdText.match(/(SurfaceTool\.new|ArrayMesh\.new|MeshDataTool\.new|BoxMesh\.new|SphereMesh\.new|CapsuleMesh\.new|CylinderMesh\.new)/g) || []).length;
+    const meshSubResCount =
+      (
+        allTscnText.match(
+          /type="(BoxMesh|SphereMesh|CapsuleMesh|CylinderMesh|PlaneMesh|PrismMesh|TorusMesh|ArrayMesh)"/g
+        ) || []
+      ).length + proceduralMeshInGd;
+    const hasLight = /type="(DirectionalLight3D|OmniLight3D|SpotLight3D)"/.test(allTscnText) ||
+      /DirectionalLight3D\.new|OmniLight3D\.new/.test(allGdText);
     const hasWorldEnv =
       /type="WorldEnvironment"/.test(allTscnText) ||
-      /type="(Environment|ProceduralSkyMaterial|Sky)"/.test(allTscnText);
-    const hasCam3D = /type="Camera3D"/.test(allTscnText);
+      /type="(Environment|ProceduralSkyMaterial|Sky)"/.test(allTscnText) ||
+      /WorldEnvironment\.new/.test(allGdText);
+    const hasCam3D = /type="Camera3D"/.test(allTscnText) || /Camera3D\.new/.test(allGdText);
     const hasCollider3D =
-      /type="CollisionShape3D"/.test(allTscnText) &&
-      /type="(BoxShape3D|SphereShape3D|CapsuleShape3D|CylinderShape3D|ConcavePolygonShape3D|ConvexPolygonShape3D)"/.test(
+      (/type="CollisionShape3D"/.test(allTscnText) || /CollisionShape3D\.new/.test(allGdText)) &&
+      (/type="(BoxShape3D|SphereShape3D|CapsuleShape3D|CylinderShape3D|ConcavePolygonShape3D|ConvexPolygonShape3D|HeightMapShape3D)"/.test(
         allTscnText
-      );
+      ) ||
+        /(BoxShape3D|SphereShape3D|CapsuleShape3D|CylinderShape3D|ConcavePolygonShape3D|ConvexPolygonShape3D|HeightMapShape3D|create_trimesh_shape|create_convex_shape)/.test(
+          allGdText
+        ));
     const hasMaterial3D =
       /type="(StandardMaterial3D|ORMMaterial3D|ShaderMaterial)"/.test(allTscnText) ||
       /StandardMaterial3D\.new\s*\(|ShaderMaterial\.new\s*\(/.test(allGdText);
     const has3DScriptMotion =
-      /(move_and_slide|velocity|rotate|basis|Transform3D|position|VisualRig|AnimationPlayer)/i.test(
+      /(move_and_slide|velocity|rotate|basis|Transform3D|position|VisualRig|Skeleton3D|AnimationPlayer)/i.test(
         allGdText
       );
     const hasParticles3D =
@@ -517,12 +547,15 @@ export function auditGodotProject(files: Record<string, string>): StaticAuditRep
       const meshes = s.nodes.filter((n) =>
         ['MeshInstance3D', 'CSGBox3D', 'CSGSphere3D', 'CSGCylinder3D'].includes(n.type)
       );
-      return meshes.length >= 2 || s.nodes.some((n) => /VisualRig|Skeleton3D|AnimationPlayer/i.test(n.name));
+      return (
+        meshes.length >= 2 ||
+        s.nodes.some((n) => /VisualRig|Skeleton3D|AnimationPlayer|BoneAttachment3D/i.test(n.name) || ['Skeleton3D', 'BoneAttachment3D'].includes(n.type))
+      );
     });
 
     hasArticulatedCharacter =
       (char3DScenes.length === 0 ? meshNodeCount >= 3 : rig3DRich) && has3DScriptMotion;
-    hasParallaxWorld = hasWorldEnv && meshNodeCount >= 4 && meshSubResCount >= 2;
+    hasParallaxWorld = hasWorldEnv && (meshNodeCount + proceduralMeshInGd) >= 4 && meshSubResCount >= 2;
     hasAtmosphereOrShader =
       (hasLight && (hasWorldEnv || hasParticles3D)) ||
       (shaderFiles.length > 0 && sceneAndScriptText.includes('ShaderMaterial'));
@@ -822,7 +855,7 @@ func _initialize() -> void:
       return {
         available: true,
         version: parsed.version || probe.version,
-        classes: Array.isArray(parsed.classes) ? parsed.classes.slice(0, 900) : [],
+        classes: Array.isArray(parsed.classes) ? parsed.classes : [],
         detail: 'ClassDB read live from installed Godot engine.',
       };
     }
@@ -878,10 +911,20 @@ function extractEngineDiagnostics(text: string): {
   };
 }
 
+function cleanGodotLines(text: string): string[] {
+  const ansiRe = /\u001b\[[0-9;]*m/g;
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.replace(ansiRe, '').trimEnd())
+    .filter((line) => line.trim().length > 0);
+}
+
 export function runGodotVerification(
   projectDir: string,
   log: (msg: string) => void
 ): GodotVerificationReport {
+  const startedAt = Date.now();
+  const graphicalRenderSupported = Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
   const probe = probeGodotBinary();
   if (!probe.available || !probe.path) {
     return {
@@ -893,10 +936,27 @@ export function runGodotVerification(
       errors: [],
       warnings: [],
       playtestStatus: 'skipped',
+      graphicalRenderSupported,
+      durationMs: Date.now() - startedAt,
+      stages: {
+        importOk: false,
+        smokeOk: false,
+        playtestOk: false,
+        framesExecuted: 0,
+        playtestChecks: [],
+      },
+      executionLogs: [],
     };
   }
 
   const godot = probe.path;
+  const executionLogs: string[] = [];
+  const pushStageLog = (prefix: string, rawText: string) => {
+    for (const ln of cleanGodotLines(rawText).slice(0, 50)) {
+      executionLogs.push(`[${prefix}] ${ln}`);
+    }
+  };
+
   log(`Running real Godot headless import via ${godot} (${probe.version})...`);
   const imp = spawnSync(
     godot,
@@ -904,6 +964,7 @@ export function runGodotVerification(
     { encoding: 'utf-8', timeout: 120_000 }
   );
   const impOut = `${imp.stdout || ''}\n${imp.stderr || ''}`;
+  pushStageLog('import', impOut);
   const impDiag = extractEngineDiagnostics(impOut);
   if (imp.status !== 0 || impDiag.errors.length > 0) {
     return {
@@ -915,16 +976,28 @@ export function runGodotVerification(
       errors: impDiag.errors.length > 0 ? impDiag.errors : [impOut.slice(-800)],
       warnings: impDiag.warnings,
       playtestStatus: 'skipped',
+      graphicalRenderSupported,
+      durationMs: Date.now() - startedAt,
+      stages: {
+        importOk: false,
+        smokeOk: false,
+        playtestOk: false,
+        framesExecuted: 0,
+        playtestChecks: [],
+      },
+      executionLogs: executionLogs.slice(0, 140),
     };
   }
 
-  log('Running Godot headless smoke test (60 frames)...');
+  const smokeFrames = 180;
+  log(`Running Godot headless stability smoke test (${smokeFrames} frames)...`);
   const smoke = spawnSync(
     godot,
-    ['--headless', '--path', projectDir, '--quit-after', '60'],
+    ['--headless', '--path', projectDir, '--quit-after', String(smokeFrames)],
     { encoding: 'utf-8', timeout: 120_000 }
   );
   const smokeOut = `${smoke.stdout || ''}\n${smoke.stderr || ''}`;
+  pushStageLog('smoke', smokeOut);
   const smokeDiag = extractEngineDiagnostics(smokeOut);
   const allWarnings = Array.from(new Set([...impDiag.warnings, ...smokeDiag.warnings]));
   if (smoke.status !== 0 || smokeDiag.errors.length > 0) {
@@ -933,10 +1006,20 @@ export function runGodotVerification(
       stage: 'smoke',
       godotPath: godot,
       godotVersion: probe.version,
-      detail: `Godot smoke test failed (exit=${smoke.status ?? -1}).`,
+      detail: `Godot smoke test (${smokeFrames} frames) failed (exit=${smoke.status ?? -1}).`,
       errors: smokeDiag.errors.length > 0 ? smokeDiag.errors : [smokeOut.slice(-800)],
       warnings: allWarnings,
       playtestStatus: 'skipped',
+      graphicalRenderSupported,
+      durationMs: Date.now() - startedAt,
+      stages: {
+        importOk: true,
+        smokeOk: false,
+        playtestOk: false,
+        framesExecuted: smokeFrames,
+        playtestChecks: [],
+      },
+      executionLogs: executionLogs.slice(0, 140),
     };
   }
 
@@ -947,10 +1030,20 @@ export function runGodotVerification(
       stage: 'complete',
       godotPath: godot,
       godotVersion: probe.version,
-      detail: 'Import & smoke test passed; playtest driver missing.',
+      detail: `Import & ${smokeFrames}-frame smoke test passed; playtest driver missing.`,
       errors: [],
       warnings: allWarnings,
       playtestStatus: 'skipped',
+      graphicalRenderSupported,
+      durationMs: Date.now() - startedAt,
+      stages: {
+        importOk: true,
+        smokeOk: true,
+        playtestOk: false,
+        framesExecuted: smokeFrames,
+        playtestChecks: [],
+      },
+      executionLogs: executionLogs.slice(0, 140),
     };
   }
 
@@ -961,18 +1054,48 @@ export function runGodotVerification(
     { encoding: 'utf-8', timeout: 120_000 }
   );
   const ptOut = `${pt.stdout || ''}\n${pt.stderr || ''}`;
+  pushStageLog('playtest', ptOut);
   const ptDiag = extractEngineDiagnostics(ptOut);
   const combinedWarnings = Array.from(new Set([...allWarnings, ...ptDiag.warnings]));
-  if (pt.status !== 0 || ptDiag.errors.length > 0) {
+  const playtestChecks = cleanGodotLines(ptOut).filter((ln) =>
+    /(HG_TEST|\[TEST|PASS|FAIL|ASSERT|OK:|PLAYTEST)/i.test(ln)
+  );
+  const passCount = playtestChecks.filter((ln) => /\bPASS\b|\[TEST PASS\]|OK:/i.test(ln)).length;
+  const playtestSrc = fs.readFileSync(playtestFile, 'utf-8');
+  const expectedMultiChecks = (playtestSrc.match(/\[TEST PASS\]|PASS/gi) || []).length;
+
+  if (
+    pt.status !== 0 ||
+    ptDiag.errors.length > 0 ||
+    (expectedMultiChecks >= 3 && passCount < 3)
+  ) {
+    const errList =
+      ptDiag.errors.length > 0
+        ? ptDiag.errors
+        : expectedMultiChecks >= 3 && passCount < 3
+          ? [
+              `Playtest exited prematurely after only ${passCount}/${expectedMultiChecks} expected PASS checks (check SceneTree._process returning true on frame 1).`,
+            ]
+          : [ptOut.slice(-800)];
     return {
       status: 'failed',
       stage: 'playtest',
       godotPath: godot,
       godotVersion: probe.version,
-      detail: `Playtest driver failed (exit=${pt.status ?? -1}).`,
-      errors: ptDiag.errors.length > 0 ? ptDiag.errors : [ptOut.slice(-800)],
+      detail: `Playtest driver failed (${passCount} checks passed, exit=${pt.status ?? -1}).`,
+      errors: errList,
       warnings: combinedWarnings,
       playtestStatus: 'failed',
+      graphicalRenderSupported,
+      durationMs: Date.now() - startedAt,
+      stages: {
+        importOk: true,
+        smokeOk: true,
+        playtestOk: false,
+        framesExecuted: smokeFrames,
+        playtestChecks,
+      },
+      executionLogs: executionLogs.slice(0, 140),
     };
   }
 
@@ -981,9 +1104,19 @@ export function runGodotVerification(
     stage: 'complete',
     godotPath: godot,
     godotVersion: probe.version,
-    detail: 'Godot import, smoke test, and playtest driver passed.',
+    detail: `Godot --import, ${smokeFrames}-frame smoke test, and playtest.gd passed${graphicalRenderSupported ? '' : ' (headless logic/physics verified; no GPU display server on host)'}.`,
     errors: [],
     warnings: combinedWarnings,
     playtestStatus: 'passed',
+    graphicalRenderSupported,
+    durationMs: Date.now() - startedAt,
+    stages: {
+      importOk: true,
+      smokeOk: true,
+      playtestOk: true,
+      framesExecuted: smokeFrames,
+      playtestChecks,
+    },
+    executionLogs: executionLogs.slice(0, 140),
   };
 }

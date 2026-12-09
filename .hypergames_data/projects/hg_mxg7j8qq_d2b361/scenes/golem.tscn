@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://golem_scene_001"]
+
+[ext_resource type="Script" path="res://scripts/golem.gd" id="1_golem"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.2, 2.2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Stone"]
+albedo_color = Color(0.4, 0.42, 0.45, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+material = SubResource("Mat_Stone")
+size = Vector3(1.1, 1.1, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Core"]
+albedo_color = Color(1, 0.3, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.4, 0.1, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="Mesh_Core"]
+material = SubResource("Mat_Core")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_Limb"]
+material = SubResource("Mat_Stone")
+size = Vector3(0.35, 0.9, 0.35)
+
+[node name="Golem" type="CharacterBody3D"]
+script = ExtResource("1_golem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="VisualRig" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Mesh_Torso")
+
+[node name="Core" type="MeshInstance3D" parent="VisualRig/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.3)
+mesh = SubResource("Mesh_Core")
+
+[node name="LeftArm" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("Mesh_Limb")
+
+[node name="RightArm" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.4, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("Mesh_Limb")
+
+[node name="LeftLeg" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("Mesh_Limb")
+
+[node name="RightLeg" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("Mesh_Limb")

@@ -63,6 +63,14 @@ export async function retryJob(jobId: string): Promise<JobRecord> {
   return data.job;
 }
 
+export async function verifyJobWithGodot(jobId: string): Promise<JobRecord> {
+  const data = await requestJson<{ job: JobRecord }>(
+    `/api/jobs/${encodeURIComponent(jobId)}/verify`,
+    { method: 'POST' }
+  );
+  return data.job;
+}
+
 export async function deleteJob(jobId: string): Promise<void> {
   await requestJson(`/api/jobs/${encodeURIComponent(jobId)}`, { method: 'DELETE' });
 }

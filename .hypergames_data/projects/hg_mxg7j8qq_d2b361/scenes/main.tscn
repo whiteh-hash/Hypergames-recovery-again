@@ -1,0 +1,149 @@
+[gd_scene load_steps=18 format=3 uid="uid://main_scene_001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://player_scene_001" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://golem_scene_001" path="res://scenes/golem.tscn" id="3_golem"]
+[ext_resource type="PackedScene" uid="uid://relic_scene_001" path="res://scenes/relic.tscn" id="4_relic"]
+[ext_resource type="PackedScene" uid="uid://portal_scene_001" path="res://scenes/portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" uid="uid://torch_scene_001" path="res://scenes/torch.tscn" id="6_torch"]
+[ext_resource type="PackedScene" uid="uid://hud_scene_001" path="res://scenes/hud.tscn" id="7_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.12, 0.34, 0.63, 1)
+sky_horizon_color = Color(0.75, 0.85, 0.95, 1)
+ground_bottom_color = Color(0.2, 0.25, 0.3, 1)
+ground_horizon_color = Color(0.75, 0.85, 0.95, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.5
+fog_density = 0.002
+
+[sub_resource type="StandardMaterial3D" id="Mat_Granite"]
+albedo_color = Color(0.65, 0.65, 0.68, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="Mesh_Courtyard"]
+material = SubResource("Mat_Granite")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="Shape_Courtyard"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="Mesh_Bridge"]
+material = SubResource("Mat_Granite")
+size = Vector3(5, 0.8, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_Bridge"]
+size = Vector3(5, 0.8, 14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Tree"]
+albedo_color = Color(0.15, 0.35, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_Tree"]
+material = SubResource("Mat_Tree")
+top_radius = 0.0
+bottom_radius = 1.4
+height = 4.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="LevelGeometry" type="Node3D" parent="."]
+
+[node name="MainCourtyard" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LevelGeometry/MainCourtyard"]
+mesh = SubResource("Mesh_Courtyard")
+
+[node name="Collision" type="CollisionShape3D" parent="LevelGeometry/MainCourtyard"]
+shape = SubResource("Shape_Courtyard")
+
+[node name="Bridge" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -17)
+
+[node name="Mesh" type="MeshInstance3D" parent="LevelGeometry/Bridge"]
+mesh = SubResource("Mesh_Bridge")
+
+[node name="Collision" type="CollisionShape3D" parent="LevelGeometry/Bridge"]
+shape = SubResource("Shape_Bridge")
+
+[node name="SummitTerrace" type="StaticBody3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -32)
+
+[node name="Mesh" type="MeshInstance3D" parent="LevelGeometry/SummitTerrace"]
+mesh = SubResource("Mesh_Courtyard")
+
+[node name="Collision" type="CollisionShape3D" parent="LevelGeometry/SummitTerrace"]
+shape = SubResource("Shape_Courtyard")
+
+[node name="Tree1" type="MeshInstance3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -4)
+mesh = SubResource("Mesh_Tree")
+
+[node name="Tree2" type="MeshInstance3D" parent="LevelGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, -4)
+mesh = SubResource("Mesh_Tree")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 4.5, 7.5)
+current = true
+
+[node name="Golem1" parent="." instance=ExtResource("3_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+point_a = Vector3(-7, 0, -3)
+point_b = Vector3(7, 0, -3)
+
+[node name="Golem2" parent="." instance=ExtResource("3_golem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -30)
+point_a = Vector3(-6, 2, -30)
+point_b = Vector3(6, 2, -30)
+
+[node name="Relic1" parent="." instance=ExtResource("4_relic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.8, 5)
+
+[node name="Relic2" parent="." instance=ExtResource("4_relic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.8, 5)
+
+[node name="Relic3" parent="." instance=ExtResource("4_relic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.8, -6)
+
+[node name="Relic4" parent="." instance=ExtResource("4_relic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.8, -6)
+
+[node name="Relic5" parent="." instance=ExtResource("4_relic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -17)
+
+[node name="SanctuaryPortal" parent="." instance=ExtResource("5_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -36)
+
+[node name="Torch1" parent="." instance=ExtResource("6_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, -35)
+
+[node name="Torch2" parent="." instance=ExtResource("6_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, -35)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

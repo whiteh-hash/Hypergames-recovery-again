@@ -33,6 +33,7 @@ import {
   refineJob,
   retryJob,
   subscribeJobStream,
+  verifyJobWithGodot,
 } from './api';
 import { AuditPanel } from './components/AuditPanel';
 import { DiagnosticsView } from './components/DiagnosticsView';
@@ -102,6 +103,7 @@ export default function App() {
   const [ghPublishError, setGhPublishError] = useState<string | null>(null);
   const [repoNameInput, setRepoNameInput] = useState('');
   const [repoPrivate, setRepoPrivate] = useState(true);
+  const [verifyingGodot, setVerifyingGodot] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -271,6 +273,17 @@ export default function App() {
       setGhPublishError((err as Error).message);
     } finally {
       setGhPublishing(false);
+    }
+  };
+
+  const handleVerifyGodot = async () => {
+    if (!activeJob) return;
+    setVerifyingGodot(true);
+    try {
+      const updated = await verifyJobWithGodot(activeJob.jobId);
+      setJobs((prev) => prev.map((j) => (j.jobId === updated.jobId ? updated : j)));
+    } finally {
+      setVerifyingGodot(false);
     }
   };
 
@@ -708,6 +721,8 @@ export default function App() {
                     staticAudit={activeJob.staticAudit}
                     godotVerification={activeJob.godotVerification}
                     repairAttempts={activeJob.brief?.repairAttempts ?? 0}
+                    onVerifyGodot={activeJob.status === 'done' ? handleVerifyGodot : undefined}
+                    verifyingGodot={verifyingGodot}
                   />
 
                   {activeJob.brief?.designBible && (

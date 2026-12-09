@@ -1,0 +1,132 @@
+[gd_scene load_steps=17 format=3 uid="uid://player_scene_001"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_Coat"]
+albedo_color = Color(0.46, 0.62, 0.8, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+material = SubResource("Mat_Coat")
+size = Vector3(0.5, 0.65, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Leather"]
+albedo_color = Color(0.36, 0.25, 0.2, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_Backpack"]
+material = SubResource("Mat_Leather")
+size = Vector3(0.4, 0.45, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Skin"]
+albedo_color = Color(0.92, 0.78, 0.65, 1)
+roughness = 0.5
+
+[sub_resource type="CapsuleMesh" id="Mesh_Head"]
+material = SubResource("Mat_Skin")
+radius = 0.18
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hat"]
+albedo_color = Color(0.2, 0.3, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="Mesh_Hat"]
+material = SubResource("Mat_Hat")
+top_radius = 0.15
+bottom_radius = 0.28
+height = 0.15
+
+[sub_resource type="CapsuleMesh" id="Mesh_Limb"]
+material = SubResource("Mat_Coat")
+radius = 0.09
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_Pants"]
+albedo_color = Color(0.2, 0.25, 0.35, 1)
+roughness = 0.7
+
+[sub_resource type="CapsuleMesh" id="Mesh_Leg"]
+material = SubResource("Mat_Pants")
+radius = 0.1
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_Dust"]
+transparent = true
+albedo_color = Color(0.8, 0.75, 0.65, 0.5)
+
+[sub_resource type="SphereMesh" id="Mesh_Dust"]
+material = SubResource("Mat_Dust")
+radius = 0.05
+height = 0.1
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="VisualRig" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_Torso")
+
+[node name="Backpack" type="MeshInstance3D" parent="VisualRig/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.25)
+mesh = SubResource("Mesh_Backpack")
+
+[node name="Head" type="MeshInstance3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Hat" type="MeshInstance3D" parent="VisualRig/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_Hat")
+
+[node name="LeftArm" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.95, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_Limb")
+
+[node name="RightArm" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.95, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_Limb")
+
+[node name="LeftLeg" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_Leg")
+
+[node name="RightLeg" type="Node3D" parent="VisualRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_Leg")
+
+[node name="DustParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+emitting = false
+amount = 12
+lifetime = 0.4
+mesh = SubResource("Mesh_Dust")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 30.0
+gravity = Vector3(0, 2, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0

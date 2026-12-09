@@ -16,6 +16,7 @@ import {
   runAuthoringPipeline,
   verifyExternalOpenAICompatible,
 } from './server/llmEngine.ts';
+import { runGodotVerification } from './server/godotValidator.ts';
 import { packageProjectZip } from './server/packager.ts';
 import {
   ARTIFACTS_DIR,
@@ -342,6 +343,30 @@ async function startServer() {
     const child = createJobRecord(prompt, parent.jobId);
     void runAuthoringPipeline(child);
     res.status(202).json({ job: child });
+  });
+
+  app.post('/api/jobs/:jobId/verify', (req, res) => {
+    const job = jobStore.get(req.params.jobId);
+    if (!job) {
+      res.status(404).json({ error: 'Job not found.' });
+      return;
+    }
+    const projectDir = path.join(PROJECTS_DIR, job.jobId);
+    if (!fs.existsSync(projectDir)) {
+      res.status(409).json({ error: 'Project files are not written on disk.' });
+      return;
+    }
+    const report = runGodotVerification(projectDir, (msg) => {
+      jobStore.appendLog(job, 'info', msg);
+    });
+    job.godotVerification = report;
+    jobStore.appendLog(
+      job,
+      report.status === 'failed' ? 'error' : report.status === 'skipped' ? 'warn' : 'success',
+      `On-demand Godot verification (${report.status}): ${report.detail}`
+    );
+    jobStore.save(job);
+    res.json({ job });
   });
 
   app.post('/api/jobs/:jobId/retry', (req, res) => {

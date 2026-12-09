@@ -1,0 +1,124 @@
+{
+  "generator": "hypergames-author-engine",
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "title": "Alpine Citadel Explorer 3D",
+  "summary": "A high-altitude 3D third-person action-adventure set in an ancient mountain sanctuary built of carved granite and sunlit stone. Control a multi-mesh articulated explorer with custom limb animations to collect 5 golden relics, dodge patrolling stone golems, and activate the summit sanctuary portal.",
+  "genre": "3D Action-Adventure",
+  "features": [
+    "Fully articulated multi-mesh 3D explorer character (head, hat, torso, backpack, animated limbs)",
+    "Natural high-altitude daylight lighting with ProceduralSkyMaterial and sharp solar shadows",
+    "Patrolling Sentinel Golems with physics collision and damage recoil",
+    "5 Golden Sun-Disk Relics with floating animations and particle visual effects",
+    "Summit Sanctuary Portal powered by a spatial shader with animated rim energy",
+    "HUD with dynamic objective banner, health bar, relic tracking, and mobile touch buttons",
+    "Automated integration test suite in tests/playtest.gd"
+  ],
+  "controls": {
+    "move_forward": "W / Up Arrow",
+    "move_backward": "S / Down Arrow",
+    "move_left": "A / Left Arrow",
+    "move_right": "D / Right Arrow",
+    "jump": "Spacebar"
+  },
+  "files": [
+    "README.md",
+    "export_presets.cfg",
+    "project.godot",
+    "scenes/golem.tscn",
+    "scenes/hud.tscn",
+    "scenes/main.tscn",
+    "scenes/player.tscn",
+    "scenes/portal.tscn",
+    "scenes/relic.tscn",
+    "scenes/torch.tscn",
+    "scripts/golem.gd",
+    "scripts/hud.gd",
+    "scripts/main.gd",
+    "scripts/player.gd",
+    "scripts/portal.gd",
+    "scripts/relic.gd",
+    "scripts/torch.gd",
+    "shaders/portal.gdshader",
+    "tests/playtest.gd"
+  ],
+  "fileCount": 19,
+  "repairAttempts": 2,
+  "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) ambientada en una ciudadela antigua alpina a plena luz del día natural (cielo azul despejado, DirectionalLight3D solar cálida blanca, sin neblina rosada). Controlas a un explorador articulado multi-malla (cabeza, torso con mochila, brazos y piernas animadas) que recorre puentes de piedra, terrazas con pilares tallados, árboles de pino y antorchas para recoger 5 reliquias doradas, esquivar gólems centinelas que patrullan y alcanzar el santuario-portal final con shader spatial, HUD y controles táctiles.",
+  "designBible": {
+    "visualStyle": "Stylized Alpine Citadel Adventure - crisp 3D low-poly architectural masonry, vibrant high-altitude natural daylight, pine tree greenery, and radiant golden artifacts.",
+    "palette": [
+      "#1E56A0",
+      "#769FCD",
+      "#F7F7F7",
+      "#D4AF37",
+      "#5C4033",
+      "#2D5A27"
+    ],
+    "atmosphere": "Crisp mountain high-altitude daylight under a clear azure sky, sunlit stone masonry, refreshing mountain breeze, and mystical ancient solar energy.",
+    "lightingAndShader": "Sunlit WorldEnvironment with ProceduralSkyMaterial featuring deep sky blue (#1E56A0) and crisp white horizon. DirectionalLight3D solar light casting sharp warm white shadows (Energy 1.4, Color #FFF8E7). Torch braziers equipped with flickering amber OmniLight3D nodes (#FFA500). Custom spatial .gdshader applied to the Sanctuary Portal with swirling animated blue-gold noise wave patterns and fresnel ",
+    "protagonist": {
+      "archetype": "Alpine Explorer / Citadel Archaeologist",
+      "isHumanoid": true,
+      "silhouetteDescription": "Agile adventurer silhouette fitted with a leather-trimmed explorer coat, buckled belt, detailed mountain survival backpack with rope coil, explorer cap, and heavy hiking boots.",
+      "rigParts": [
+        "Head_Capsule_With_Hat",
+        "Torso_Mesh_With_Backpack",
+        "Left_Arm_Shoulder_Elbow_Hand",
+        "Right_Arm_Shoulder_Elbow_Hand",
+        "Left_Leg_Thigh_Shin_Boot",
+        "Right_Leg_Thigh_Shin_Boot",
+        "Backpack_Rope_Prop"
+      ],
+      "animationStates": [
+        "Idle_Breathing_Slight_Bounce",
+        "Walk_Stride_Alternating_Limbs",
+        "Run_Fast_Forward_Lean",
+        "Jump_Ascent_And_Fall_Pose",
+        "Relic_Pickup_Triumph_Gesture",
+        "Hurt_Knockback_Stumble"
+      ]
+    },
+    "world": {
+      "setting": "Ancient Alpine Citadel built high on sunny granite cliffs with vaulted stone bridges, carved pillar colonnades, tiered terraces, pine trees, and torch braziers.",
+      "parallaxLayers": [
+        "Deep Azure Alpine Horizon Sky",
+        "Distant Snow-Capped Mountain Peak Silhouettes",
+        "Midground Citadel Towers and Cliffside Arches",
+        "Foreground Mountain Terraces and Stone Bridges"
+      ],
+      "playableTerrain": [
+        "Carved Granite Paved Courtyards",
+        "Elevated Arched Stone Bridges spanning chasms",
+        "Tiered Citadel Terraces with Engraved Steps",
+        "High Sanctuary Altar Platform"
+      ],
+      "environmentalProps": [
+        "Tall Alpine Pine Trees with Needle Foliage",
+        "Ancient Carved Runed Pillars",
+        "Flickering Amber Torch Braziers with OmniLight3D",
+        "Crumbled Stone Balustrades and Railings"
+      ],
+      "cameraBehavior": "Smooth 3D Third-Person Follow Camera Rig (Node3D pivot + SpringArm3D + Camera3D) with positional lag smoothing, raycast obstruction clipping avoidance, and subtle movement tilt."
+    },
+    "cohesion": {
+      "obstaclesAndEnemies": [
+        "Sentinel Golems - heavy animated stone automations with glowing visual core sensors patrolling fixed courtyard routes",
+        "Perilous Cliff Edge Drop-offs over high alpine chasms",
+        "Patrolling Wall Guards with visual detection zones"
+      ],
+      "collectiblesAndObjectives": [
+        "5 Golden Sun-Disk Relics emitting warm sparkle particles",
+        "Ancient Sanctuary Gate requiring all 5 relics to unseal",
+        "Spatial Portal Arch at the highest summit terrace"
+      ],
+      "thematicRationale": "The high citadel was constructed as a solar sanctuary protecting 5 ancient golden relics. Heavy stone Golem sentinels remain active on eternal patrol, challenging any explorer who seeks to unlock the summit portal."
+    },
+    "gameplay": {
+      "coreLoop": "Navigate alpine platforms and stone bridges via responsive 3D third-person controls -> evade patrolling Sentinel Golems using spatial timing -> collect all 5 Golden Relics -> activate and enter the summit Sanctuary Portal.",
+      "winCondition": "Collect all 5 Golden Relics and reach the illuminated Sanctuary Portal at the citadel summit.",
+      "lossCondition": "Player health depleted by Sentinel Golem melee stomps or falling off mountain bridges into the chasm.",
+      "feelAndJuice": "Responsive CharacterBody3D physics with jump mechanics, particle dust trails underfoot, golden sparkle explosions upon relic collection, camera impact shake during Golem footsteps, and vibrant spatial shader activation upon reaching the final portal."
+    }
+  }
+}

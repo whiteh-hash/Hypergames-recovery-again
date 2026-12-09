@@ -161,6 +161,9 @@ def _safe_files(files: Any) -> dict[str, str]:
     if "arch/arm64-v8a=true" not in preset:
         raise LlmPlanError("AGENT_NO_ARM64_PRESET",
                            "El preset Android debe habilitar arch/arm64-v8a=true.")
+    if "[preset.0.options]" not in preset:
+        raise LlmPlanError("AGENT_NO_PRESET_OPTIONS",
+                           "export_presets.cfg debe declarar la sección [preset.0.options].")
     if "include_filter=" not in preset or "exclude_filter=" not in preset:
         raise LlmPlanError("AGENT_INCOMPLETE_ANDROID_PRESET",
                            "El preset Android debe declarar include_filter y exclude_filter.")

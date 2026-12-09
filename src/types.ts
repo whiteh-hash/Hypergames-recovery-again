@@ -63,6 +63,16 @@ export interface GodotVerificationReport {
   errors: string[];
   warnings: string[];
   playtestStatus: 'passed' | 'failed' | 'skipped';
+  graphicalRenderSupported?: boolean;
+  durationMs?: number;
+  stages?: {
+    importOk: boolean;
+    smokeOk: boolean;
+    playtestOk: boolean;
+    framesExecuted: number;
+    playtestChecks: string[];
+  };
+  executionLogs?: string[];
 }
 
 export interface ArtifactInfo {

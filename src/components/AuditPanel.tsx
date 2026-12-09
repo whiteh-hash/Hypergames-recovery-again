@@ -5,12 +5,16 @@ interface AuditPanelProps {
   staticAudit: StaticAuditReport | null;
   godotVerification: GodotVerificationReport | null;
   repairAttempts: number;
+  onVerifyGodot?: () => void;
+  verifyingGodot?: boolean;
 }
 
 export function AuditPanel({
   staticAudit,
   godotVerification,
   repairAttempts,
+  onVerifyGodot,
+  verifyingGodot = false,
 }: AuditPanelProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -228,6 +232,53 @@ export function AuditPanel({
             <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
               {godotVerification.detail}
             </p>
+            {godotVerification.stages && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
+                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5">
+                  <div className="text-slate-500">Import (--import)</div>
+                  <div className={`font-semibold ${godotVerification.stages.importOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}`}>
+                    {godotVerification.stages.importOk ? 'OK' : 'Falló'}
+                  </div>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5">
+                  <div className="text-slate-500">Smoke ({godotVerification.stages.framesExecuted}f)</div>
+                  <div className={`font-semibold ${godotVerification.stages.smokeOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'}`}>
+                    {godotVerification.stages.smokeOk ? 'Estable' : 'Falló'}
+                  </div>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5">
+                  <div className="text-slate-500">Playtest.gd</div>
+                  <div className={`font-semibold ${godotVerification.stages.playtestOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-500'}`}>
+                    {godotVerification.stages.playtestOk ? 'Aprobado' : 'Falló/Omitido'}
+                  </div>
+                </div>
+                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1.5">
+                  <div className="text-slate-500">Duración</div>
+                  <div className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                    {godotVerification.durationMs ? `${(godotVerification.durationMs / 1000).toFixed(1)}s` : '—'}
+                  </div>
+                </div>
+              </div>
+            )}
+            {godotVerification.stages && godotVerification.stages.playtestChecks.length > 0 && (
+              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-2.5 max-h-36 overflow-y-auto font-mono text-[11px] text-emerald-700 dark:text-emerald-300 space-y-0.5">
+                {godotVerification.stages.playtestChecks.map((chk, idx) => (
+                  <div key={idx}>{chk}</div>
+                ))}
+              </div>
+            )}
+            {godotVerification.executionLogs && godotVerification.executionLogs.length > 0 && (
+              <details className="text-[11px]">
+                <summary className="cursor-pointer text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium">
+                  Ver registro real del motor Godot ({godotVerification.executionLogs.length} líneas)
+                </summary>
+                <div className="mt-2 bg-slate-950 text-slate-200 border border-slate-800 rounded p-2.5 max-h-48 overflow-y-auto font-mono text-[10px] space-y-0.5">
+                  {godotVerification.executionLogs.map((ln, idx) => (
+                    <div key={idx} className="break-all">{ln}</div>
+                  ))}
+                </div>
+              </details>
+            )}
             {godotVerification.status === 'skipped' && (
               <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded p-3 font-mono text-[11px] text-slate-700 dark:text-slate-300 overflow-x-auto">
                 godot --headless --path . --import &amp;&amp; godot --headless --path . --script res://tests/playtest.gd
@@ -240,6 +291,19 @@ export function AuditPanel({
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {onVerifyGodot && (
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onVerifyGodot}
+              disabled={verifyingGodot}
+              className="px-3 py-1.5 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-md hover:opacity-90 disabled:opacity-50"
+            >
+              {verifyingGodot ? 'Ejecutando Godot headless...' : 'Verificar ahora con Godot 4'}
+            </button>
           </div>
         )}
       </div>

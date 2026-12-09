@@ -1,0 +1,954 @@
+{
+  "jobId": "hg_mxg7j8qq_d2b361",
+  "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) ambientada en una ciudadela antigua alpina a plena luz del día natural (cielo azul despejado, DirectionalLight3D solar cálida blanca, sin neblina rosada). Controlas a un explorador articulado multi-malla (cabeza, torso con mochila, brazos y piernas animadas) que recorre puentes de piedra, terrazas con pilares tallados, árboles de pino y antorchas para recoger 5 reliquias doradas, esquivar gólems centinelas que patrullan y alcanzar el santuario-portal final con shader spatial, HUD y controles táctiles.",
+  "parentId": null,
+  "status": "done",
+  "step": "done",
+  "progress": 100,
+  "providerId": "gemini",
+  "model": "gemini-3.6-flash",
+  "brief": {
+    "generator": "hypergames-author-engine",
+    "providerId": "gemini",
+    "model": "gemini-3.6-flash",
+    "title": "Alpine Citadel Explorer 3D",
+    "summary": "A high-altitude 3D third-person action-adventure set in an ancient mountain sanctuary built of carved granite and sunlit stone. Control a multi-mesh articulated explorer with custom limb animations to collect 5 golden relics, dodge patrolling stone golems, and activate the summit sanctuary portal.",
+    "genre": "3D Action-Adventure",
+    "features": [
+      "Fully articulated multi-mesh 3D explorer character (head, hat, torso, backpack, animated limbs)",
+      "Natural high-altitude daylight lighting with ProceduralSkyMaterial and sharp solar shadows",
+      "Patrolling Sentinel Golems with physics collision and damage recoil",
+      "5 Golden Sun-Disk Relics with floating animations and particle visual effects",
+      "Summit Sanctuary Portal powered by a spatial shader with animated rim energy",
+      "HUD with dynamic objective banner, health bar, relic tracking, and mobile touch buttons",
+      "Automated integration test suite in tests/playtest.gd"
+    ],
+    "controls": {
+      "move_forward": "W / Up Arrow",
+      "move_backward": "S / Down Arrow",
+      "move_left": "A / Left Arrow",
+      "move_right": "D / Right Arrow",
+      "jump": "Spacebar"
+    },
+    "files": [
+      "README.md",
+      "export_presets.cfg",
+      "project.godot",
+      "scenes/golem.tscn",
+      "scenes/hud.tscn",
+      "scenes/main.tscn",
+      "scenes/player.tscn",
+      "scenes/portal.tscn",
+      "scenes/relic.tscn",
+      "scenes/torch.tscn",
+      "scripts/golem.gd",
+      "scripts/hud.gd",
+      "scripts/main.gd",
+      "scripts/player.gd",
+      "scripts/portal.gd",
+      "scripts/relic.gd",
+      "scripts/torch.gd",
+      "shaders/portal.gdshader",
+      "tests/playtest.gd"
+    ],
+    "fileCount": 19,
+    "repairAttempts": 2,
+    "prompt": "Aventura 3D en tercera persona en Godot 4 (Node3D, CharacterBody3D) ambientada en una ciudadela antigua alpina a plena luz del día natural (cielo azul despejado, DirectionalLight3D solar cálida blanca, sin neblina rosada). Controlas a un explorador articulado multi-malla (cabeza, torso con mochila, brazos y piernas animadas) que recorre puentes de piedra, terrazas con pilares tallados, árboles de pino y antorchas para recoger 5 reliquias doradas, esquivar gólems centinelas que patrullan y alcanzar el santuario-portal final con shader spatial, HUD y controles táctiles.",
+    "designBible": {
+      "visualStyle": "Stylized Alpine Citadel Adventure - crisp 3D low-poly architectural masonry, vibrant high-altitude natural daylight, pine tree greenery, and radiant golden artifacts.",
+      "palette": [
+        "#1E56A0",
+        "#769FCD",
+        "#F7F7F7",
+        "#D4AF37",
+        "#5C4033",
+        "#2D5A27"
+      ],
+      "atmosphere": "Crisp mountain high-altitude daylight under a clear azure sky, sunlit stone masonry, refreshing mountain breeze, and mystical ancient solar energy.",
+      "lightingAndShader": "Sunlit WorldEnvironment with ProceduralSkyMaterial featuring deep sky blue (#1E56A0) and crisp white horizon. DirectionalLight3D solar light casting sharp warm white shadows (Energy 1.4, Color #FFF8E7). Torch braziers equipped with flickering amber OmniLight3D nodes (#FFA500). Custom spatial .gdshader applied to the Sanctuary Portal with swirling animated blue-gold noise wave patterns and fresnel ",
+      "protagonist": {
+        "archetype": "Alpine Explorer / Citadel Archaeologist",
+        "isHumanoid": true,
+        "silhouetteDescription": "Agile adventurer silhouette fitted with a leather-trimmed explorer coat, buckled belt, detailed mountain survival backpack with rope coil, explorer cap, and heavy hiking boots.",
+        "rigParts": [
+          "Head_Capsule_With_Hat",
+          "Torso_Mesh_With_Backpack",
+          "Left_Arm_Shoulder_Elbow_Hand",
+          "Right_Arm_Shoulder_Elbow_Hand",
+          "Left_Leg_Thigh_Shin_Boot",
+          "Right_Leg_Thigh_Shin_Boot",
+          "Backpack_Rope_Prop"
+        ],
+        "animationStates": [
+          "Idle_Breathing_Slight_Bounce",
+          "Walk_Stride_Alternating_Limbs",
+          "Run_Fast_Forward_Lean",
+          "Jump_Ascent_And_Fall_Pose",
+          "Relic_Pickup_Triumph_Gesture",
+          "Hurt_Knockback_Stumble"
+        ]
+      },
+      "world": {
+        "setting": "Ancient Alpine Citadel built high on sunny granite cliffs with vaulted stone bridges, carved pillar colonnades, tiered terraces, pine trees, and torch braziers.",
+        "parallaxLayers": [
+          "Deep Azure Alpine Horizon Sky",
+          "Distant Snow-Capped Mountain Peak Silhouettes",
+          "Midground Citadel Towers and Cliffside Arches",
+          "Foreground Mountain Terraces and Stone Bridges"
+        ],
+        "playableTerrain": [
+          "Carved Granite Paved Courtyards",
+          "Elevated Arched Stone Bridges spanning chasms",
+          "Tiered Citadel Terraces with Engraved Steps",
+          "High Sanctuary Altar Platform"
+        ],
+        "environmentalProps": [
+          "Tall Alpine Pine Trees with Needle Foliage",
+          "Ancient Carved Runed Pillars",
+          "Flickering Amber Torch Braziers with OmniLight3D",
+          "Crumbled Stone Balustrades and Railings"
+        ],
+        "cameraBehavior": "Smooth 3D Third-Person Follow Camera Rig (Node3D pivot + SpringArm3D + Camera3D) with positional lag smoothing, raycast obstruction clipping avoidance, and subtle movement tilt."
+      },
+      "cohesion": {
+        "obstaclesAndEnemies": [
+          "Sentinel Golems - heavy animated stone automations with glowing visual core sensors patrolling fixed courtyard routes",
+          "Perilous Cliff Edge Drop-offs over high alpine chasms",
+          "Patrolling Wall Guards with visual detection zones"
+        ],
+        "collectiblesAndObjectives": [
+          "5 Golden Sun-Disk Relics emitting warm sparkle particles",
+          "Ancient Sanctuary Gate requiring all 5 relics to unseal",
+          "Spatial Portal Arch at the highest summit terrace"
+        ],
+        "thematicRationale": "The high citadel was constructed as a solar sanctuary protecting 5 ancient golden relics. Heavy stone Golem sentinels remain active on eternal patrol, challenging any explorer who seeks to unlock the summit portal."
+      },
+      "gameplay": {
+        "coreLoop": "Navigate alpine platforms and stone bridges via responsive 3D third-person controls -> evade patrolling Sentinel Golems using spatial timing -> collect all 5 Golden Relics -> activate and enter the summit Sanctuary Portal.",
+        "winCondition": "Collect all 5 Golden Relics and reach the illuminated Sanctuary Portal at the citadel summit.",
+        "lossCondition": "Player health depleted by Sentinel Golem melee stomps or falling off mountain bridges into the chasm.",
+        "feelAndJuice": "Responsive CharacterBody3D physics with jump mechanics, particle dust trails underfoot, golden sparkle explosions upon relic collection, camera impact shake during Golem footsteps, and vibrant spatial shader activation upon reaching the final portal."
+      }
+    }
+  },
+  "staticAudit": {
+    "status": "passed",
+    "checkedAt": 1796825889743,
+    "fileCount": 19,
+    "sceneCount": 7,
+    "scriptCount": 8,
+    "shaderCount": 1,
+    "svgCount": 0,
+    "findings": [],
+    "scenes": [
+      {
+        "path": "scenes/main.tscn",
+        "nodeCount": 29,
+        "externalResources": [
+          "res://scripts/main.gd",
+          "res://scenes/player.tscn",
+          "res://scenes/golem.tscn",
+          "res://scenes/relic.tscn",
+          "res://scenes/portal.tscn",
+          "res://scenes/torch.tscn",
+          "res://scenes/hud.tscn"
+        ],
+        "nodes": [
+          {
+            "name": "Main",
+            "type": "Node3D",
+            "parent": "<root>",
+            "script": "res://scripts/main.gd"
+          },
+          {
+            "name": "WorldEnvironment",
+            "type": "WorldEnvironment",
+            "parent": "."
+          },
+          {
+            "name": "SunLight",
+            "type": "DirectionalLight3D",
+            "parent": "."
+          },
+          {
+            "name": "LevelGeometry",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "MainCourtyard",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/MainCourtyard"
+          },
+          {
+            "name": "Collision",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/MainCourtyard"
+          },
+          {
+            "name": "Bridge",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/Bridge"
+          },
+          {
+            "name": "Collision",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/Bridge"
+          },
+          {
+            "name": "SummitTerrace",
+            "type": "StaticBody3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry/SummitTerrace"
+          },
+          {
+            "name": "Collision",
+            "type": "CollisionShape3D",
+            "parent": "LevelGeometry/SummitTerrace"
+          },
+          {
+            "name": "Tree1",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "Tree2",
+            "type": "MeshInstance3D",
+            "parent": "LevelGeometry"
+          },
+          {
+            "name": "Player",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "CameraRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Camera3D",
+            "type": "Camera3D",
+            "parent": "CameraRig"
+          },
+          {
+            "name": "Golem1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Golem2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relic1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relic2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relic3",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relic4",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Relic5",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "SanctuaryPortal",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Torch1",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "Torch2",
+            "type": "Instance",
+            "parent": "."
+          },
+          {
+            "name": "HUD",
+            "type": "Instance",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/player.tscn",
+        "nodeCount": 16,
+        "externalResources": [
+          "res://scripts/player.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Player",
+            "type": "CharacterBody3D",
+            "parent": "<root>",
+            "script": "res://scripts/player.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "VisualRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Torso",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Backpack",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/Torso"
+          },
+          {
+            "name": "Head",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Hat",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/Head"
+          },
+          {
+            "name": "LeftArm",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/LeftArm"
+          },
+          {
+            "name": "RightArm",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/RightArm"
+          },
+          {
+            "name": "LeftLeg",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/LeftLeg"
+          },
+          {
+            "name": "RightLeg",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/RightLeg"
+          },
+          {
+            "name": "DustParticles",
+            "type": "CPUParticles3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/relic.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/relic.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Relic",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/relic.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "MeshInstance3D",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "Particles",
+            "type": "CPUParticles3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/portal.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/portal.gd",
+          "res://shaders/portal.gdshader"
+        ],
+        "nodes": [
+          {
+            "name": "SanctuaryPortal",
+            "type": "Area3D",
+            "parent": "<root>",
+            "script": "res://scripts/portal.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "PortalMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "OmniLight3D",
+            "type": "OmniLight3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/golem.tscn",
+        "nodeCount": 13,
+        "externalResources": [
+          "res://scripts/golem.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Golem",
+            "type": "CharacterBody3D",
+            "parent": "<root>",
+            "script": "res://scripts/golem.gd"
+          },
+          {
+            "name": "CollisionShape3D",
+            "type": "CollisionShape3D",
+            "parent": "."
+          },
+          {
+            "name": "VisualRig",
+            "type": "Node3D",
+            "parent": "."
+          },
+          {
+            "name": "Torso",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Core",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/Torso"
+          },
+          {
+            "name": "LeftArm",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/LeftArm"
+          },
+          {
+            "name": "RightArm",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/RightArm"
+          },
+          {
+            "name": "LeftLeg",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/LeftLeg"
+          },
+          {
+            "name": "RightLeg",
+            "type": "Node3D",
+            "parent": "VisualRig"
+          },
+          {
+            "name": "Mesh",
+            "type": "MeshInstance3D",
+            "parent": "VisualRig/RightLeg"
+          }
+        ]
+      },
+      {
+        "path": "scenes/torch.tscn",
+        "nodeCount": 4,
+        "externalResources": [
+          "res://scripts/torch.gd"
+        ],
+        "nodes": [
+          {
+            "name": "Torch",
+            "type": "Node3D",
+            "parent": "<root>",
+            "script": "res://scripts/torch.gd"
+          },
+          {
+            "name": "StandMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "FlameMesh",
+            "type": "MeshInstance3D",
+            "parent": "."
+          },
+          {
+            "name": "OmniLight3D",
+            "type": "OmniLight3D",
+            "parent": "."
+          }
+        ]
+      },
+      {
+        "path": "scenes/hud.tscn",
+        "nodeCount": 22,
+        "externalResources": [
+          "res://scripts/hud.gd"
+        ],
+        "nodes": [
+          {
+            "name": "HUD",
+            "type": "CanvasLayer",
+            "parent": "<root>",
+            "script": "res://scripts/hud.gd"
+          },
+          {
+            "name": "MarginContainer",
+            "type": "MarginContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBoxContainer",
+            "type": "VBoxContainer",
+            "parent": "MarginContainer"
+          },
+          {
+            "name": "TopRow",
+            "type": "HBoxContainer",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "RelicLabel",
+            "type": "Label",
+            "parent": "MarginContainer/VBoxContainer/TopRow"
+          },
+          {
+            "name": "Control",
+            "type": "Control",
+            "parent": "MarginContainer/VBoxContainer/TopRow"
+          },
+          {
+            "name": "HealthBar",
+            "type": "ProgressBar",
+            "parent": "MarginContainer/VBoxContainer/TopRow"
+          },
+          {
+            "name": "ObjectiveLabel",
+            "type": "Label",
+            "parent": "MarginContainer/VBoxContainer"
+          },
+          {
+            "name": "WinPanel",
+            "type": "PanelContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "WinPanel"
+          },
+          {
+            "name": "Label",
+            "type": "Label",
+            "parent": "WinPanel/VBox"
+          },
+          {
+            "name": "WinRestartBtn",
+            "type": "Button",
+            "parent": "WinPanel/VBox"
+          },
+          {
+            "name": "LosePanel",
+            "type": "PanelContainer",
+            "parent": "."
+          },
+          {
+            "name": "VBox",
+            "type": "VBoxContainer",
+            "parent": "LosePanel"
+          },
+          {
+            "name": "Label",
+            "type": "Label",
+            "parent": "LosePanel/VBox"
+          },
+          {
+            "name": "LoseRestartBtn",
+            "type": "Button",
+            "parent": "LosePanel/VBox"
+          },
+          {
+            "name": "TouchControls",
+            "type": "Control",
+            "parent": "."
+          },
+          {
+            "name": "BtnUp",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnDown",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnLeft",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnRight",
+            "type": "Button",
+            "parent": "TouchControls"
+          },
+          {
+            "name": "BtnJump",
+            "type": "Button",
+            "parent": "TouchControls"
+          }
+        ]
+      }
+    ],
+    "qualityMetrics": {
+      "dimension": "3D",
+      "hasArticulatedCharacter": true,
+      "hasParallaxWorld": true,
+      "hasAtmosphereOrShader": true,
+      "avgSvgPrimitives": 0
+    }
+  },
+  "godotVerification": {
+    "status": "ok_with_warnings",
+    "stage": "complete",
+    "godotPath": "/app/applet/.hypergames_data/bin/godot",
+    "godotVersion": "4.4.1.stable.official.49a5bc7b6",
+    "detail": "Godot import, smoke test, and playtest driver passed.",
+    "errors": [],
+    "warnings": [
+      "Godot 3.x SpatialMaterial remapped parameter not found: transparent"
+    ],
+    "playtestStatus": "passed"
+  },
+  "artifact": {
+    "filename": "hipergames_hg_mxg7j8qq_d2b361.zip",
+    "sizeBytes": 18473,
+    "sha256": "a7806340fdea177ced32a43ab8b2a1b516e321165e0fa73c674d83a4d3700126",
+    "createdAt": 1796825901735
+  },
+  "github": null,
+  "logs": [
+    {
+      "timestamp": "14:12:21",
+      "level": "info",
+      "stage": "planning",
+      "message": "Probing runtime environment and Godot ClassDB..."
+    },
+    {
+      "timestamp": "14:12:22",
+      "level": "info",
+      "stage": "planning",
+      "message": "Live Godot ClassDB probed (4.4.1-stable (official)): 900 classes."
+    },
+    {
+      "timestamp": "14:12:22",
+      "level": "info",
+      "stage": "planning",
+      "message": "Designing 3D visual identity, articulated mesh rig, and spatial world architecture..."
+    },
+    {
+      "timestamp": "14:12:41",
+      "level": "info",
+      "stage": "planning",
+      "message": "Streaming GameDesignBible from gemini-3.6-flash: 4.1 KB received..."
+    },
+    {
+      "timestamp": "14:12:41",
+      "level": "info",
+      "stage": "planning",
+      "message": "Art Bible ready (Stylized Alpine Citadel Adventure - crisp 3D low-poly architectural masonry, vibrant high-altitude natural daylight, pine tree greenery, and radiant golden artifacts.): hero=Alpine Explorer / Citadel Archaeologist [Head_Capsule_With_Hat, Torso_Mesh_With_Backpack, Left_Arm_Shoulder_Elbow_Hand, Right_Arm_Shoulder_Elbow_Hand, Left_Leg_Thigh_Shin_Boot, Right_Leg_Thigh_Shin_Boot, Backpack_Rope_Prop], world=\"Ancient Alpine Citadel built high on sunny granite cliffs with vaulted stone bridges, carved pillar colonnades, tiered terraces, pine trees, and torch braziers.\"."
+    },
+    {
+      "timestamp": "14:12:41",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Authoring complete 3D Godot 4 project with gemini/gemini-3.6-flash..."
+    },
+    {
+      "timestamp": "14:13:52",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "14:14:01",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "14:14:10",
+      "level": "info",
+      "stage": "authoring",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.1 KB received..."
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Static contract & quality audit found 9 defect(s). Running autonomous repair pass 1/2..."
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [README.md] (required-file) Missing required project file: README.md"
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [export_presets.cfg] (required-file) Missing required project file: export_presets.cfg"
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [tests/playtest.gd] (required-file) Missing required project file: tests/playtest.gd"
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [project.godot] (main-scene-exists) Declared main scene res://scenes/main.tscn is missing from the manifest."
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [scenes/player.tscn] (tscn-non-empty) scenes/player.tscn defines zero [node] elements."
+    },
+    {
+      "timestamp": "14:14:16",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "  Defect: [shaders/portal.gdshader] (shader-assigned) shaders/portal.gdshader is an orphan shader not assigned to any ShaderMaterial in a scene or script."
+    },
+    {
+      "timestamp": "14:15:01",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "14:15:10",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "14:15:23",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "14:15:31",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "14:15:42",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "14:15:52",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.1 KB received..."
+    },
+    {
+      "timestamp": "14:16:04",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 40.0 KB received..."
+    },
+    {
+      "timestamp": "14:16:05",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Static Godot 4 audit passed: 7 scene(s), 8 script(s), 1 shader(s), 0 SVG asset(s) | rig=ok, parallax=ok, fx=ok, svgAvg=0."
+    },
+    {
+      "timestamp": "14:16:05",
+      "level": "info",
+      "stage": "verifying_godot",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.4.1.stable.official.49a5bc7b6)..."
+    },
+    {
+      "timestamp": "14:16:15",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "Godot engine reported 9 runtime error(s) in stage 'import'. Running live engine repair pass 1/2..."
+    },
+    {
+      "timestamp": "14:16:18",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "gemini-3.6-flash transient failure (HTTP 503 (Service Unavailable): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n). Retrying in 2.9s (attempt 2/3)..."
+    },
+    {
+      "timestamp": "14:16:20",
+      "level": "warn",
+      "stage": "repairing",
+      "message": "gemini-3.6-flash transient failure (HTTP 429 (Too Many Requests): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h43m39.027489513s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.6-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"63819s\"\n      }\n    ]\n  }\n}\n). Retrying in 5.1s (attempt 3/3)..."
+    },
+    {
+      "timestamp": "14:16:55",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 4.0 KB received..."
+    },
+    {
+      "timestamp": "14:17:05",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 10.0 KB received..."
+    },
+    {
+      "timestamp": "14:17:17",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 16.0 KB received..."
+    },
+    {
+      "timestamp": "14:17:29",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 22.0 KB received..."
+    },
+    {
+      "timestamp": "14:17:40",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 28.0 KB received..."
+    },
+    {
+      "timestamp": "14:17:51",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 34.0 KB received..."
+    },
+    {
+      "timestamp": "14:18:02",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Streaming Godot 4 manifest from gemini-3.6-flash: 40.0 KB received..."
+    },
+    {
+      "timestamp": "14:18:09",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running real Godot headless import via /app/applet/.hypergames_data/bin/godot (4.4.1.stable.official.49a5bc7b6)..."
+    },
+    {
+      "timestamp": "14:18:19",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Running Godot headless smoke test (60 frames)..."
+    },
+    {
+      "timestamp": "14:18:20",
+      "level": "info",
+      "stage": "repairing",
+      "message": "Executing real Godot playtest driver (res://tests/playtest.gd)..."
+    },
+    {
+      "timestamp": "14:18:21",
+      "level": "success",
+      "stage": "repairing",
+      "message": "Godot verification ok_with_warnings: Godot import, smoke test, and playtest driver passed."
+    },
+    {
+      "timestamp": "14:18:21",
+      "level": "success",
+      "stage": "packaging",
+      "message": "Packaged hipergames_hg_mxg7j8qq_d2b361.zip (18 KB, sha256 a7806340fdea...)."
+    }
+  ],
+  "error": null,
+  "createdAt": 1796825541122,
+  "updatedAt": 1796825901735
+}
